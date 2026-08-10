@@ -1,0 +1,81 @@
+Step-17E  degree-corrected hub and module analysis
+======================================================================
+
+testable edges                171744
+primary-scan Bonferroni hits  5336
+primary candidate edges       1289 (Bonferroni in APOE-low stratum AND 3-gate strong tier)
+background hit probability p0 7.5054e-03
+genes in edge universe        12728
+genes with >=1 candidate edge 1291
+degree-corrected hubs (BH q<0.05) 100
+overlap naive-top50 / corrected-top50 38/50
+
+degree confounding
+  Spearman(degree, naive n_sig)         0.284
+  Spearman(degree, -log10 p_binomial)   0.272
+
+Top 25 degree-corrected hubs
+    gene  degree  n_sig  expected  enrichment  n_sig_down  n_sig_up    p_binom       q_bh  rank_naive
+   CCNA2     191     29     1.434       20.23          29         0  1.272e-28  1.619e-24           1
+   RPL27     203     24     1.524       15.75          24         0   2.63e-21  1.674e-17           2
+    MCM2      76     17    0.5704        29.8          16         1  1.912e-20  8.112e-17           6
+     FBL     166     19     1.246       15.25          19         0  6.424e-17  2.044e-13           3
+    RFC4      87     14     0.653       21.44          14         0   5.83e-15  1.484e-11           9
+   PRIM1      46     11    0.3452       31.86          11         0  4.461e-14  9.463e-11          16
+  EEF1B2     127     15    0.9532       15.74          15         0  7.156e-14  1.301e-10           7
+  PRKACG     219     18     1.644       10.95          10         8  1.396e-13  2.221e-10           4
+   SPAG5      56     11    0.4203       26.17          11         0  4.647e-13  6.572e-10          16
+   FBXO5      42     10    0.3152       31.72          10         0  6.705e-13  8.534e-10          20
+  MAD2L1     130     14    0.9757       14.35          13         1  1.743e-12  2.017e-09           9
+   KIF11     131     14    0.9832       14.24          10         4  1.938e-12  2.056e-09           9
+   BUB1B     162     15     1.216       12.34          15         0   2.61e-12  2.556e-09           7
+    ECT2      54     10    0.4053       24.67          10         0  1.005e-11  9.133e-09          20
+   CHEK1     151     14     1.133       12.35          14         0  1.359e-11  1.153e-08           9
+    NUF2      99     12     0.743       16.15          12         0  1.615e-11  1.253e-08          15
+     INS     291     18     2.184       8.242           0        18  1.674e-11  1.253e-08           4
+  LIN28B      10      6   0.07505       79.94           6         0  3.658e-11  2.587e-08          52
+   CENPN      44      9    0.3302       27.25           9         0  4.227e-11  2.832e-08          28
+TIMELESS      65     10    0.4878        20.5          10         0  6.971e-11  4.437e-08          20
+   EIF3M      86     10    0.6455       15.49          10         0  1.195e-09   7.06e-07          20
+  MRPL32     176     13     1.321       9.841           6         7   1.22e-09   7.06e-07          14
+  STXBP1      44      8    0.3302       24.23           2         6  1.403e-09  7.763e-07          37
+     BLM      81      9    0.6079        14.8           9         0  1.212e-08  6.426e-06          28
+ DEPDC1B      23      6    0.1726       34.76           6         0  1.617e-08  8.233e-06          52
+
+Genes that the naive ranking over-rates (top-50 naive but not top-50 corrected)
+   gene  degree  n_sig  expected  enrichment  n_sig_down  n_sig_up    p_binom       q_bh  rank_naive
+  RPS24     251     11     1.884       5.839          11         0    4.1e-06  0.0009845          16
+ MRPS10     238     10     1.786       5.598           1         9  1.597e-05     0.0031          20
+  RPS10     193      9     1.449       6.213           9         0  1.855e-05   0.003524          28
+  PA2G4     171      9     1.283       7.013           8         1  7.055e-06   0.001548          28
+  MRTO4     272      9     2.041       4.409           5         4  0.0002542    0.03405          28
+SMARCA4     132      8    0.9907       8.075           5         3  8.121e-06   0.001752          37
+  CDC20     187      8     1.404         5.7           7         1  9.774e-05    0.01481          37
+ EIF1AX     133      8    0.9982       8.014           0         8  8.583e-06   0.001791          37
+ RPS15A     226      8     1.696       4.716           8         0  0.0003535    0.04545          37
+  RPS12     224      8     1.681       4.759           8         0  0.0003332    0.04373          37
+  CENPA      95      7     0.713       9.818           7         0  8.324e-06   0.001766          44
+   GNAS     144      7     1.081       6.477           6         1  0.0001203     0.0174          44
+
+Top 20 modules (degree-corrected)
+ module_id         module_label  n_genes  total_degree  n_sig_edges  expected_edges  enrichment  n_within_module_edges dominant_direction  dir_consistency  q_bh_module
+         0            细胞周期/有丝分裂      135          9303          522           69.82       7.476                    252     weakened in AD           0.9176   1.463e-264
+         1            蛋白稳态/分子伴侣      104         14776          351           110.9       3.165                    164     weakened in AD           0.8262      2.5e-72
+         3            细胞周期/有丝分裂       48          3511          115           26.35       4.364                     50     weakened in AD           0.8609    1.117e-35
+         5              胰岛素/糖代谢       36          1664           77           12.49       6.165                     38 strengthened in AD            0.974    1.392e-33
+        10           未匹配(混合/其他)       25           833           57           6.252       9.117                     28     weakened in AD                1    1.392e-33
+         2           未匹配(混合/其他)       55          6913          149           51.88       2.872                     66     weakened in AD           0.5101    8.777e-27
+         6             离子通道/钙信号       34          1814           71           13.61       5.215                     34 strengthened in AD            0.507    8.777e-27
+         9 突触/神经元可塑性与 signaling       27          1209           58           9.074       6.392                     28 strengthened in AD            0.569    2.508e-26
+         4             RNA剪接/加工       38          3084           85           23.15       3.672                     41 strengthened in AD           0.6118     6.48e-22
+         7              囊泡运输/分泌       29          1615           57           12.12       4.703                     28 strengthened in AD            0.614    1.387e-19
+        11            线粒体/氧化磷酸化       22          1008           44           7.565       5.816                     22     weakened in AD           0.6818    1.358e-18
+         8             离子通道/钙信号       27          1806           55           13.55       4.058                     27     weakened in AD           0.5818    3.391e-16
+        13           未匹配(混合/其他)       17           595           32           4.466       7.166                     16     weakened in AD             0.75    3.412e-16
+        17           未匹配(混合/其他)       10           590           28           4.428       6.323                     12     weakened in AD                1      6.8e-13
+        12                免疫/炎症       20          1252           39           9.397        4.15                     19 strengthened in AD           0.5128    5.831e-12
+        19           未匹配(混合/其他)        8           182           14           1.366       10.25                      7     weakened in AD           0.8571    2.748e-09
+        20           未匹配(混合/其他)        7           126           12          0.9457       12.69                      6 strengthened in AD                1    4.381e-09
+        29 突触/神经元可塑性与 signaling        6           120           10          0.9006        11.1                      5 strengthened in AD                1    4.558e-07
+        15             RNA剪接/加工       11           659           21           4.946       4.246                     10     weakened in AD           0.5714     7.81e-07
+        28           未匹配(混合/其他)        6           134           10           1.006       9.943                      5     weakened in AD                1    1.172e-06
