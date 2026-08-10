@@ -1,0 +1,4 @@
+name,layer,set_size,overlap,rate,expect,p_hyper,obs_edge,p_edge,cand_genes
+Jansen GWAS (germline),genetic,144,12,0.93,14.47,0.7886,12,0.9992,1291
+RNA-seq DEG (expr. diff),expression,28,2,0.155,2.81,0.7832,2,0.999,1291
+KEGG AD pathway,pathway,329,68,5.267,33.06,0.0002,68,1.0,1291

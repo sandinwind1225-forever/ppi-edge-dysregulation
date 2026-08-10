@@ -1,0 +1,10 @@
+=== 01 Code availability audit (readiness for GitHub/Zenodo) ===
+Total analysis .py scripts: 32 ; total size 307.9 KB
+Steps present: step01_数据读取与表达矩阵构建, step02_样本标签与分组确认, step03_PPI边宇宙构建, step04_探针到基因映射与基因级整合, step05_APOE代理变量, step06_全量PPI边Fisherz扫描, step07_APOE代理偏相关控制扫描, step08_APOE代理分层控制扫描, step09_1_诊断效力AUC评价, step09_综合排名与候选筛选, step10_验证集数据准备, step11_1_验证集诊断AUC评价, step11_验证集聚焦验证, step12_最终候选清单与报告
+  README.md exists: False
+  requirements.txt exists: False
+  environment.yml exists: False
+  .git exists: False
+
+Verdict: scripts are present and self-contained per step, but NO README / requirements / git repo yet.
+To satisfy reviewer: add README (run order, env, data-access statement for controlled HBTRC/ROSMAP), requirements.txt, and a Zenodo DOI. Controlled data -> publish scripts + synthetic example only.
