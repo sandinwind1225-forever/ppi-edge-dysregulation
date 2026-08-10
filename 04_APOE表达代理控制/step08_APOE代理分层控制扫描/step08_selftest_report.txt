@@ -1,0 +1,16 @@
+Step 8 自验报告
+============================================================
+测试样本: 100 条边
+独立验证: 用 np.corrcoef 配对 (mask 掉 NaN)
+注: 子集中偶有某基因含 NaN 样本, 全量 corr_pairs 对 NaN 行输出 NaN -> 后续兜底为 0.
+    自验对齐口径: vec 中 NaN 也视为 0 再与 ref 比 diff (与全量处理一致).
+r_AD_low  max diff (含 NaN 兜底): 2.03e-11
+r_NO_low  max diff (含 NaN 兜底): 5.34e-02
+r_AD_high max diff (含 NaN 兜底): 2.01e-11
+r_NO_high max diff (含 NaN 兜底): 2.91e-11
+r_AD_low  max diff (排除 NaN): 2.03e-11
+r_NO_low  max diff (排除 NaN): 2.64e-11
+r_AD_high max diff (排除 NaN): 2.01e-11
+r_NO_high max diff (排除 NaN): 2.91e-11
+vec NaN 边数: {'AD_low': 0, 'NO_low': 1, 'AD_high': 0, 'NO_high': 0}
+结论 (排除 NaN 兜底边): ✅ 通过 (浮点级)

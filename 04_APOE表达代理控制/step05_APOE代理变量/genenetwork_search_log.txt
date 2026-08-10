@@ -1,0 +1,66 @@
+GeneNetwork APOE ε4 协变量搜索日志
+时间: 2026-07-29 18:13:53.246724
+============================================================
+
+--- GN367 (Accession GN367) ---
+GET https://genenetwork.org/webqtl/main.py?FormID=sharinginfo&GN_AccessionId=GN367 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=phenoview&GN_AccessionId=GN367 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=traitpage&GN_AccessionId=GN367 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=cofactor&GN_AccessionId=GN367 -> status 404
+
+--- GN368 (Accession GN368) ---
+GET https://genenetwork.org/webqtl/main.py?FormID=sharinginfo&GN_AccessionId=GN368 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=phenoview&GN_AccessionId=GN368 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=traitpage&GN_AccessionId=GN368 -> status 404
+GET https://genenetwork.org/webqtl/main.py?FormID=cofactor&GN_AccessionId=GN368 -> status 404
+
+--- 重试 (修正 URL) ---
+GeneNetwork APOE ε4 协变量搜索日志 (修正版)
+============================================================
+
+--- GN367 ---
+GET sharinginfo (sharing info) -> 404, len=28776
+GET phenoview (phenoview) -> 404, len=28773
+GET cofactor (cofactor/协变量) -> 404, len=28773
+GET sampleinfo (sample info) -> 404, len=28770
+GET dataset (dataset page) -> 404, len=28772
+
+--- GN368 ---
+GET sharinginfo (sharing info) -> 404, len=28761
+GET phenoview (phenoview) -> 404, len=28773
+GET cofactor (cofactor/协变量) -> 404, len=28773
+GET sampleinfo (sample info) -> 404, len=28770
+GET dataset (dataset page) -> 404, len=28767
+================================================================
+方案 B 总结 (基于 GN1 深度探查)
+================================================================
+
+【关键发现】
+  GeneNetwork 描述确认 HBTRC 数据集 *包含* genotype 数据:
+  - Illumina HumanHap650Y array
+  - Custom Perlegen 300K array (SNP-focused panel)
+  - 临床结局: age at onset, age at death, Braak scores (AD),
+             Vonsattel scores (HD), brain enlargement/atrophy
+  - 数据存储在 Sage Bionetworks Repository (synapse ID 需进一步查询)
+  - 803 名参与者: 388 AD, 220 HD, 170 controls + 25 其他
+
+【理论可行性】
+  ✓ 如果能从 Sage Bionetworks 下载到原始 genotype + sample ID 对应表
+  ✓ 通过 rs429358 (C/T) 和 rs7412 (C/T) 双 SNP 即可推算 ε4 拷贝数:
+    - ε2/ε2: rs429358=T, rs7412=T
+    - ε2/ε3: rs429358=T, rs7412=C
+    - ε2/ε4: rs429358=C, rs7412=T
+    - ε3/ε3: rs429358=T, rs7412=C
+    - ε3/ε4: rs429358=C, rs7412=C
+    - ε4/ε4: rs429358=C, rs7412=T
+  ✓ 用 rs429358 的 C 计数即可得到 ε4 拷贝数 (0/1/2)
+
+【实际障碍】
+  ⚠️ Sage Bionetworks 平台需要注册 + 申请数据访问权限
+  ⚠️ 数据量大 (genotype + 表达)，下载和处理可能耗时
+  ⚠️ 与 HB_xxx 样本 ID 的对应关系需要额外的元数据桥接文件
+
+【决策】
+  当前执行路径: 方案 A (APOE 表达代理) 立即用于 Step 6/7/8
+  后续升级: 指挥官若决定投入时间申请 Sage Bionetworks 访问，
+            可随时升级到方案 B (真基因型)。原 Step 5 产物可复用。
