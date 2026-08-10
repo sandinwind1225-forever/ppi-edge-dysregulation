@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>图片核对报告</title>
+<style>
+body {font-family: Arial, "Microsoft YaHei", sans-serif; line-height:1.6; max-width:1200px; margin:0 auto; padding:20px; color:#1A202C}
+h1 {color:#2C5282; border-bottom:2px solid #2C5282; padding-bottom:10px}
+h2 {color:#2B6CB0; margin-top:30px}
+h3 {margin-top:25px; margin-bottom:5px}
+.summary {background:#F7FAFC; border-left:4px solid #2B6CB0; padding:15px; margin:20px 0}
+.issue-box {background:#FFF5F5; border-left:4px solid #C53030; padding:15px; margin:20px 0}
+.ok-box {background:#F0FFF4; border-left:4px solid #2F855A; padding:15px; margin:20px 0}
+table {margin-top:10px; margin-bottom:20px}
+th, td {border:1px solid #CBD5E0}
+</style>
+</head>
+<body>
+<h1>图片核对报告</h1>
+<p>生成时间：2026-08-01 11:57:11</p>
+
+<div class="summary">
+<h2>总体结论</h2>
+<p>本次核对覆盖主图 Fig1–Fig8 与补充图 S1–S5，共执行 85 项检查。</p>
+<ul>
+<li>PASS：60 项</li>
+<li>INFO：22 项</li>
+<li>WARN：1 项</li>
+<li>FAIL：2 项</li>
+</ul>
+<p><b>核心结论</b>：大部分图片数据来源正确、生成脚本可成功复跑、图片文件完整。存在两个需要关注的问题：(1) S1 的 Spearman 源文件被替换为不匹配的 2426 行版本，导致图题 ρ_Z=0.88 与当前绘制数据不符；(2) Fig3 的 λ 值在稿件/图题 (4.42) 与当前源文件 (4.63) 之间存在口径差异。</p>
+</div>
+
+<div class="issue-box">
+<h2>需要关注的问题</h2>
+<ul>
+<li><b>FAIL 2 项</b>：S1 的 Spearman 源文件 (s17d_spearman_all.csv) 当前为 2426 行，与 1289 个 primary candidate 不对应；原始 step17 文件为 1289 行且完全匹配。这会导致 Supplementary Fig1 实际绘制的数据与标题中的 ρ_Z=0.88 不一致（按当前文件计算仅约 0.76）。</li><li><b>WARN 1 项</b>：Fig3 的 λ 数值口径不一致。稿件与图题写 λ=4.42，但当前源文件 s17a_qq_points.csv 与 CMB 计算得到 λ=4.63；4.42 来自 step06 的未控扫描 UNCTRL。</li><li><b>图文件名不一致</b>：make_revision_figs.py 生成的是 Fig_crossval_depletion.png，但稿件引用的是 Fig8_crossval_depletion.png；figures_en 目录中两者并存，后者应为手动重命名。</li><li><b>旧名孤儿文件</b>：figures_en 中仍保留重编号前的旧名文件（如 Fig7_power.pdf、Fig2_discovery_landscape.pdf 等），不影响正确性但建议清理。</li>
+</ul>
+</div>
+
+<div class="ok-box">
+<h2>已验证的正确项（摘要）</h2>
+<ul>
+<li>Fig1 工作流中的全部关键计数（171,744 / 5,336 / 1,289 / 100 / tiers 19/18/50/13）与源数据一致。</li>
+<li>Fig2 功效曲线的样本量与 Bonferroni 阈值正确。</li>
+<li>Fig4 的跨队列复现率、二项 P 值、证据层级分布与 step12_tier_table.csv 一致。</li>
+<li>Fig6 的 19 条 Tier1 边与 Table1_TierS_19_edges.csv 一致。</li>
+<li>Fig7 的 Cohen's d、细胞类型校正后存活数（599/1289=46.5%，81/100）与源数据一致。</li>
+<li>Fig8 的度匹配耗竭数字可追溯至 verify_review2_report.txt。</li>
+<li>S2/S3 的模块与 hub 统计与源数据一致。</li>
+<li>S4/S5 的负对照与衰老阳性对照数字可独立复算并复现。</li>
+</ul>
+</div>
+
+<h2>逐图核对详情</h2>
+<h3 style="color:#2B6CB0">Fig1 — Fig1 workflow 工作流示意图</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 9 | INFO: 4</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">AD sample size</td>
+<td style="padding:6px;border:1px solid #CBD5E0">383</td>
+<td style="padding:6px;border:1px solid #CBD5E0">383</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">schematic text</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">control sample size</td>
+<td style="padding:6px;border:1px solid #CBD5E0">165</td>
+<td style="padding:6px;border:1px solid #CBD5E0">165</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">schematic text</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">PPI edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">175263</td>
+<td style="padding:6px;border:1px solid #CBD5E0">175263</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">schematic text</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">genes in scaffold</td>
+<td style="padding:6px;border:1px solid #CBD5E0">12728</td>
+<td style="padding:6px;border:1px solid #CBD5E0">12728</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">schematic text; note §2.1 matrix has 12,846 genes</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">testable edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">171744</td>
+<td style="padding:6px;border:1px solid #CBD5E0">171744</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Bonferroni edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">5336</td>
+<td style="padding:6px;border:1px solid #CBD5E0">5336</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">primary candidates</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Top-100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier 1 count</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier 2 count</td>
+<td style="padding:6px;border:1px solid #CBD5E0">18</td>
+<td style="padding:6px;border:1px solid #CBD5E0">18</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier 3 count</td>
+<td style="padding:6px;border:1px solid #CBD5E0">50</td>
+<td style="padding:6px;border:1px solid #CBD5E0">50</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier 4 count</td>
+<td style="padding:6px;border:1px solid #CBD5E0">13</td>
+<td style="padding:6px;border:1px solid #CBD5E0">13</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig1_workflow.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig2 — Fig2 power 统计功效</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 3</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">SE at n_AD=383 n_NO=165</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.094</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.094</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Bonferroni alpha</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2.85e-7</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2.853e-07</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig2_power.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig3 — Fig3 discovery landscape 发现全景</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 6 | INFO: 1 | WARN: 1</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">QQ data lambda (source file)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4.63</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4.63</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">s17a_qq_points.csv gives 4.63</td>
+</tr>
+<tr style="background:#FEEBC8">
+<td style="padding:6px;border:1px solid #CBD5E0">manuscript lambda claim</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4.42</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4.63</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">WARN</td>
+<td style="padding:6px;border:1px solid #CBD5E0">manuscript/figure say 4.42 but current source files (s17a_qq_points.csv & CMB) give 4.63; step06 UNCTRL gives 4.42</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">testable edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">171744</td>
+<td style="padding:6px;border:1px solid #CBD5E0">171744</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Bonferroni edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">5336</td>
+<td style="padding:6px;border:1px solid #CBD5E0">5336</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">primary candidates</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Top-100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">three-gate all-3 overlap</td>
+<td style="padding:6px;border:1px solid #CBD5E0">23145</td>
+<td style="padding:6px;border:1px solid #CBD5E0">23145</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">gate overlap counts = [16705, 2487, 8215, 3738, 19477, 4213, 23145]</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig3_discovery_landscape.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig4 — Fig4 replication 独立复现与证据层级</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 8</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">GSE5281 direction concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">56/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">56/100 (P=2.71e-01)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">GSE5281 significance concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">37/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">37/100 (P=3.84e-33)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">HBTRC CB direction concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">79/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">79/100 (P=4.34e-09)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">HBTRC CB significance concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">36/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">36/100 (P=8.67e-32)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">HBTRC VC direction concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">81/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">81/100 (P=2.70e-10)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">HBTRC VC significance concordance</td>
+<td style="padding:6px;border:1px solid #CBD5E0">63/100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">63/100 (P=1.60e-74)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier counts S/N/R/D</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19/18/50/13</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19/18/50/13</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig4_replication.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig5 — Fig5 top100 heatmap 跨队列热图</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 4</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Top-100 rows</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0">100</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">4 cohort columns</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4</td>
+<td style="padding:6px;border:1px solid #CBD5E0">4</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">tier order S/N/R/D</td>
+<td style="padding:6px;border:1px solid #CBD5E0">S/N/R/D</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19/18/50/13</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig5_top100_heatmap.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig6 — Fig6 tier1 forest Tier1森林图</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 3</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Tier 1 edges</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19</td>
+<td style="padding:6px;border:1px solid #CBD5E0">19</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">first Tier1 edge</td>
+<td style="padding:6px;border:1px solid #CBD5E0">CHEK1-FBXO5</td>
+<td style="padding:6px;border:1px solid #CBD5E0">CHEK1–FBXO5</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig6_tier1_forest.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig7 — Fig7 celltype 细胞组成敏感性</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 8</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Cohen d neuron</td>
+<td style="padding:6px;border:1px solid #CBD5E0">-1.58</td>
+<td style="padding:6px;border:1px solid #CBD5E0">-1.58</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Cohen d astrocyte</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.14</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.14</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Cohen d microglia</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.2</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.2</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Cohen d oligodendrocyte</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.04</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.04</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Cohen d endothelial</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.32</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.32</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">primary retained after adjustment</td>
+<td style="padding:6px;border:1px solid #CBD5E0">599 (46.5%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">599 (46.5%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Top-100 retained after adjustment</td>
+<td style="padding:6px;border:1px solid #CBD5E0">81</td>
+<td style="padding:6px;border:1px solid #CBD5E0">81</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig7_celltype.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">Fig8 — Fig8 depletion 度匹配耗竭</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">INFO: 9 | PASS: 2</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">verify_review2_report.txt exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Jansen GWAS observed</td>
+<td style="padding:6px;border:1px solid #CBD5E0">12</td>
+<td style="padding:6px;border:1px solid #CBD5E0">12</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded in make_revision_figs.py</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Jansen GWAS hyper expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">13.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0">13.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Jansen GWAS degree-matched expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">22.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0">22.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded from 5000 permutations</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">RNA-seq DEG observed</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded in make_revision_figs.py</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">RNA-seq DEG hyper expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2.8</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2.8</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">RNA-seq DEG degree-matched expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">6.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0">6.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded from 5000 permutations</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">KEGG AD observed</td>
+<td style="padding:6px;border:1px solid #CBD5E0">68</td>
+<td style="padding:6px;border:1px solid #CBD5E0">68</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded in make_revision_figs.py</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">KEGG AD hyper expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">33.1</td>
+<td style="padding:6px;border:1px solid #CBD5E0">33.1</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">KEGG AD degree-matched expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">120.5</td>
+<td style="padding:6px;border:1px solid #CBD5E0">120.5</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hard-coded from 5000 permutations</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig8_crossval_depletion.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">S1 — Supplementary Fig1 robustness 稳健性</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 6 | FAIL: 2 | INFO: 1</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#FED7D7">
+<td style="padding:6px;border:1px solid #CBD5E0">current SPM rows vs expected</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2426</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">FAIL</td>
+<td style="padding:6px;border:1px solid #CBD5E0">current supplementary_data/s17d_spearman_all.csv has 2426 rows</td>
+</tr>
+<tr style="background:#FED7D7">
+<td style="padding:6px;border:1px solid #CBD5E0">current SPM overlap with BONF</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1289/1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0">809/1289</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">FAIL</td>
+<td style="padding:6px;border:1px solid #CBD5E0">original step17 file has 1289 rows & full overlap; current file is mismatched</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Spearman rho_Z (s17d summary)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.88</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.88</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Spearman rho_Z (s17h summary)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.9</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">figure title rho vs manuscript abstract</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.88 vs 0.90</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.88 vs 0.90</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">figure title says 0.88, abstract says 0.90; both from summary files</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">primary candidates sign concordance (s17d)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1261/1289 (97.8%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1261/1289 (97.8%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">bootstrap CI exclude zero (primary)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1144/1289 (88.8%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1144/1289 (88.8%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">bootstrap CI exclude zero (Top-100)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">95/100 (95.0%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0">95/100 (95.0%)</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig1_robustness.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">S2 — Supplementary Fig2 modules 功能模块</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 2 | INFO: 1</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">module summary rows</td>
+<td style="padding:6px;border:1px solid #CBD5E0">>=14</td>
+<td style="padding:6px;border:1px solid #CBD5E0">264</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">top modules</td>
+<td style="padding:6px;border:1px solid #CBD5E0">cell-cycle/synapse/insulin</td>
+<td style="padding:6px;border:1px solid #CBD5E0">[{'module_label': '细胞周期/有丝分裂', 'n_sig_edges': 547, 'enrichment': 4.162508012068548}, {'module_label': '蛋白稳态/分子伴侣', 'n_sig_edges': 263, 'enrichment': 1.2600554094762078}, {'module_label': '细胞周期/有丝分裂', 'n_sig_edges': 152, 'enrichment': 3.0648098556345}]</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig2_modules.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">S3 — Supplementary Fig3 hubs 度校正hub</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 2</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">degree-corrected hubs q<0.05</td>
+<td style="padding:6px;border:1px solid #CBD5E0">105</td>
+<td style="padding:6px;border:1px solid #CBD5E0">105</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig3_hubs.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">S4 — Supplementary Fig4 negative control 组内负对照</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 3</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">within-control pooled lambda</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.36</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.36</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">within-control lambda range</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.94-1.79</td>
+<td style="padding:6px;border:1px solid #CBD5E0">0.937-1.785</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig_NC_negativecontrol.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">S5 — Supplementary Fig5 ageing positive control 衰老阳性对照</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">PASS: 4</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">ageing mean|Z|</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.56</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1.56</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">ageing lambda</td>
+<td style="padding:6px;border:1px solid #CBD5E0">3.34</td>
+<td style="padding:6px;border:1px solid #CBD5E0">3.34</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">ageing frac|Z|>2</td>
+<td style="padding:6px;border:1px solid #CBD5E0">28.6%</td>
+<td style="padding:6px;border:1px solid #CBD5E0">28.6%</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig_aging_positivecontrol.png exists</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0">True</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+</tbody>
+</table><h3 style="color:#2B6CB0">orphan — orphan/old-name 旧名残留文件</h3>
+<p style="margin:4px 0 10px 0;color:#4A5568">INFO: 6</p>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:28%">检查项</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:15%">预期</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:18%">实测</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:8%">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left;width:31%">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig7_power old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig6_celltype old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig4_top100_heatmap old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig5_tier1_forest old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig2_discovery_landscape old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig3_replication old-name files remain</td>
+<td style="padding:6px;border:1px solid #CBD5E0">no</td>
+<td style="padding:6px;border:1px solid #CBD5E0">yes</td>
+<td style="padding:6px;border:1px solid #CBD5E0;font-weight:bold">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">expected cleanup of pre-renumbering orphans</td>
+</tr>
+</tbody>
+</table>
+
+<h2 style="color:#2C5282">图片文件完整性检查</h2>
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<thead style="background:#EDF2F7">
+<tr>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">文件名</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">描述</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">尺寸</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">大小</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">状态</th>
+<th style="padding:6px;border:1px solid #CBD5E0;text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig1_workflow.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">workflow</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1734x2046</td>
+<td style="padding:6px;border:1px solid #CBD5E0">283.6 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig2_power.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">power</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2022x1011</td>
+<td style="padding:6px;border:1px solid #CBD5E0">153.8 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig3_discovery_landscape.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">discovery landscape</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2092x2129</td>
+<td style="padding:6px;border:1px solid #CBD5E0">267.6 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig4_replication.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">replication</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1888x1513</td>
+<td style="padding:6px;border:1px solid #CBD5E0">193.8 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig5_top100_heatmap.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">top100 heatmap</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2031x2143</td>
+<td style="padding:6px;border:1px solid #CBD5E0">97.3 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig6_tier1_forest.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">tier1 forest</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1994x1979</td>
+<td style="padding:6px;border:1px solid #CBD5E0">170.9 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig7_celltype.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">celltype</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1968x1377</td>
+<td style="padding:6px;border:1px solid #CBD5E0">190.4 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig8_crossval_depletion.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">depletion</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1080x720</td>
+<td style="padding:6px;border:1px solid #CBD5E0">54.7 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig1_robustness.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">robustness</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1929x930</td>
+<td style="padding:6px;border:1px solid #CBD5E0">132.4 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig2_modules.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">modules</td>
+<td style="padding:6px;border:1px solid #CBD5E0">2391x1061</td>
+<td style="padding:6px;border:1px solid #CBD5E0">219.3 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Supplementary_Fig3_hubs.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">hubs</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1887x1467</td>
+<td style="padding:6px;border:1px solid #CBD5E0">248.3 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig_NC_negativecontrol.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">negative control</td>
+<td style="padding:6px;border:1px solid #CBD5E0">930x780</td>
+<td style="padding:6px;border:1px solid #CBD5E0">63.1 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#C6F6D5">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig_aging_positivecontrol.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">aging positive control</td>
+<td style="padding:6px;border:1px solid #CBD5E0">1725x690</td>
+<td style="padding:6px;border:1px solid #CBD5E0">79.0 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">PASS</td>
+<td style="padding:6px;border:1px solid #CBD5E0">nan</td>
+</tr>
+<tr style="background:#E2E8F0">
+<td style="padding:6px;border:1px solid #CBD5E0">Fig_crossval_depletion.png</td>
+<td style="padding:6px;border:1px solid #CBD5E0">generated by make_revision_figs.py</td>
+<td style="padding:6px;border:1px solid #CBD5E0">N/A</td>
+<td style="padding:6px;border:1px solid #CBD5E0">55.9 KB</td>
+<td style="padding:6px;border:1px solid #CBD5E0">INFO</td>
+<td style="padding:6px;border:1px solid #CBD5E0">script saves Fig_crossval_depletion.png but manuscript references Fig8_crossval_depletion.png</td>
+</tr>
+</tbody>
+</table>
+
+<h2>核对方法与脚本</h2>
+<ul>
+<li>读取 figure_table.xlsx 梳理各图来源。</li>
+<li>逐一运行 论文写作/gen_figures_en.py、整改step/make_revision_figs.py、整改step/verify_within_control.py、整改step/verify_aging.py，确认脚本可执行。</li>
+<li>使用源 CSV 独立复算图中关键数字，并与稿件/图题比对。</li>
+<li>使用 PIL 检查所有图片文件存在性与尺寸。</li>
+</ul>
+</body>
+</html>

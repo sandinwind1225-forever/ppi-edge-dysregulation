@@ -1,0 +1,36 @@
+﻿[    0.0s] Step 11 self-test starting
+[    0.0s] 
+--- Test 1: Output files exist ---
+  [PASS] validation_candidate_results.csv exists: 
+  [PASS] replication_summary.txt exists: 
+[    0.0s] 
+--- Test 2: CSV structure ---
+  [PASS] Required columns present: missing=[]
+  [PASS] Rows > 0: rows=588
+[    0.0s] 
+--- Test 3: Per-dataset row counts ---
+  [PASS] HBTRC_Cerebellum row count: actual=100, expected=100
+  [PASS] HBTRC_VisualCortex row count: actual=100, expected=100
+  [PASS] GSE48350_all row count: actual=97, expected=97
+  [PASS] GSE48350_EC row count: actual=97, expected=97
+  [PASS] GSE5281_all row count: actual=97, expected=97
+  [PASS] GSE5281_EC row count: actual=97, expected=97
+[    0.0s] 
+--- Test 4: p-value ranges ---
+  [PASS] p_unctrl in [0,1]: min=0.000e+00, max=9.915e-01
+  [PASS] p_ctrl in [0,1]: min=0.000e+00, max=9.897e-01
+  [PASS] p_strat_low in [0,1]: min=0.000e+00, max=9.923e-01
+  [PASS] p_strat_high in [0,1]: min=0.000e+00, max=1.000e+00
+[    0.0s] 
+--- Test 5: direction_consistent is boolean ---
+  [PASS] direction_consistent dtype is bool: dtype=bool
+[    0.0s] 
+--- Test 6: Independent recompute of r_AD/r_NO (np.corrcoef) ---
+  [PASS] Independent r recompute max diff: max_diff=9.71e-17
+[   13.7s] 
+--- Test 7: Partial correlation does not flip signs arbitrarily ---
+  [PASS] r_ctrl_AD same sign as r_AD > 50%: 536/588 (91.2%)
+[   13.7s] 
+============================================================
+[   13.7s] Step 11 self-test: 17/17 passed
+[   13.7s] ============================================================

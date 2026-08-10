@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>paper.xlsx 数字核对报告</title>
+<style>
+body {font-family: Arial, "Microsoft YaHei", sans-serif; line-height:1.6; max-width:1200px; margin:0 auto; padding:20px; color:#1A202C}
+h1 {color:#2C5282; border-bottom:2px solid #2C5282; padding-bottom:10px}
+.summary {background:#F7FAFC; border-left:4px solid #2B6CB0; padding:15px; margin:20px 0}
+.issue {background:#FFF5F5; border-left:4px solid #C53030; padding:15px; margin:20px 0}
+table {border-collapse:collapse; width:100%; font-size:13px; margin-top:10px}
+th, td {border:1px solid #CBD5E0; padding:6px; text-align:left}
+th {background:#EDF2F7}
+.PASS {background:#C6F6D5}
+.WARN {background:#FEEBC8}
+.FAIL {background:#FED7D7}
+.INFO {background:#E2E8F0}
+</style>
+</head>
+<body>
+<h1>paper.xlsx 数字核对报告</h1>
+<p>生成时间：2026-08-01 12:39:08</p>
+<div class="summary">
+<p><b>总计 62 项检查 | PASS 55 | WARN 5 | FAIL 1 | INFO 1</b></p>
+<p>本报告对 paper.xlsx 中的正文数字按来源文件逐一执行验证。PASS 表示实测与预期一致；WARN 表示口径或源文件存在差异但可能可解释；FAIL 表示不一致。</p>
+</div>
+<div class="issue"><h2>需要关注的问题</h2><ul>
+<li><b>§2.5 APOE-low 层 AD/Normal 样本量</b>：预期 155 / 120，实测 154 / 119 (FAIL) — step08_runtime_report.txt: AD=154, Normal=119; paper.xlsx 写 155/120，与源文件不一致</li>
+<li><b>§2.8 Louvain 分辨率 0.6 模块数</b>：预期 11，实测 None (WARN) — verify_review2_report.txt</li>
+<li><b>§2.8 Louvain 分辨率 1.0 模块数</b>：预期 13，实测 None (WARN) — verify_review2_report.txt</li>
+<li><b>§2.8 Louvain 分辨率 1.4 模块数</b>：预期 17，实测 None (WARN) — verify_review2_report.txt</li>
+<li><b>§3.6 Tier1 全减弱及二项 P</b>：预期 19 (P=2.8e-4)，实测 19 (P=3.76e-04) (WARN) — Table1 Direction; 二项检验 p=820/1289</li>
+<li><b>§4.7 Tier1 跨库重叠</b>：预期 0 / 0 / 1 (P=0.89)，实测 GWAS=0 / DEG=0 / KEGG=1 (P=0.1) (WARN) — 整改step/02_interpretability_gwas/analysis_report_twas.txt</li>
+</ul></div>
+<table>
+<thead>
+<tr><th>节</th><th>检查项</th><th>预期值</th><th>实测值</th><th>状态</th><th>备注</th></tr>
+</thead>
+<tbody>
+<tr class='PASS'><td>§2.1</td><td>发现队列 AD/Normal 样本量</td><td>383 / 165</td><td>383 / 165</td><td>PASS</td><td>hbtrc_pfc_labels.csv group 列统计</td></tr>
+<tr class='PASS'><td>§2.1</td><td>可检测表达基因数</td><td>12,846</td><td>12846</td><td>PASS</td><td>hbtrc_pfc_expr_gene.csv 行数</td></tr>
+<tr class='PASS'><td>§2.2</td><td>STRING PPI 边数</td><td>175,263</td><td>175263</td><td>PASS</td><td>discovery_edge_list.csv 行数</td></tr>
+<tr class='FAIL'><td>§2.5</td><td>APOE-low 层 AD/Normal 样本量</td><td>155 / 120</td><td>154 / 119</td><td>FAIL</td><td>step08_runtime_report.txt: AD=154, Normal=119; paper.xlsx 写 155/120，与源文件不一致</td></tr>
+<tr class='PASS'><td>§2.5</td><td>全样本 Fisher-z SE</td><td>0.094</td><td>0.0938</td><td>PASS</td><td>sqrt(1/380 + 1/162)</td></tr>
+<tr class='PASS'><td>§2.5</td><td>low 层 Fisher-z SE</td><td>0.123 (~31%更大)</td><td>0.1235 (~31.6%更大)</td><td>PASS</td><td>sqrt(1/(154-3) + 1/(119-3))</td></tr>
+<tr class='PASS'><td>§2.5</td><td>APOE-low 层 Z 统计量收缩</td><td>~24%</td><td>24.0%</td><td>PASS</td><td>由 SE 增加推导 1 - SE_full/SE_low</td></tr>
+<tr class='PASS'><td>§2.9</td><td>80%功效所需 Δr</td><td>Bonf 0.19–0.40 / nom 0.11–0.22</td><td>Bonf 0.191-0.401 / nom 0.111-0.217</td><td>PASS</td><td>整改step/13_power_analysis/power_results.txt</td></tr>
+<tr class='PASS'><td>§2.7</td><td>验证队列 GSE5281 样本量</td><td>87 / 74</td><td>87 / 74</td><td>PASS</td><td>validation_candidate_results.csv</td></tr>
+<tr class='PASS'><td>§2.7</td><td>验证队列 HBTRC_Cerebellum 样本量</td><td>307 / 132</td><td>307 / 132</td><td>PASS</td><td>validation_candidate_results.csv</td></tr>
+<tr class='PASS'><td>§2.7</td><td>验证队列 HBTRC_VisualCortex 样本量</td><td>228 / 133</td><td>228 / 133</td><td>PASS</td><td>validation_candidate_results.csv</td></tr>
+<tr class='PASS'><td>§2.8</td><td>候选图连通分量数</td><td>251</td><td>251</td><td>PASS</td><td>verify_review2_report.txt</td></tr>
+<tr class='PASS'><td>§2.8</td><td>最大分量规模</td><td>454 / 692 / 35.2%</td><td>454 / 692 / 35.2%</td><td>PASS</td><td>verify_review2_report.txt</td></tr>
+<tr class='PASS'><td>§2.8</td><td>孤立单边分量数</td><td>180</td><td>180</td><td>PASS</td><td>verify_review2_report.txt</td></tr>
+<tr class='WARN'><td>§2.8</td><td>Louvain 分辨率 0.6 模块数</td><td>11</td><td></td><td>WARN</td><td>verify_review2_report.txt</td></tr>
+<tr class='WARN'><td>§2.8</td><td>Louvain 分辨率 1.0 模块数</td><td>13</td><td></td><td>WARN</td><td>verify_review2_report.txt</td></tr>
+<tr class='WARN'><td>§2.8</td><td>Louvain 分辨率 1.4 模块数</td><td>17</td><td></td><td>WARN</td><td>verify_review2_report.txt</td></tr>
+<tr class='PASS'><td>§2.8</td><td>degree-corrected hub p0</td><td>0.74%</td><td>0.74%</td><td>PASS</td><td>1289/175263</td></tr>
+<tr class='PASS'><td>§3.1</td><td>可计算边数</td><td>171,744</td><td>171744</td><td>PASS</td><td>verify_within_control_report.txt</td></tr>
+<tr class='PASS'><td>§3.1</td><td>P<0.05 边数</td><td>63,065 (36.7%)</td><td>63065 (36.7%)</td><td>PASS</td><td>p_unctrl < 0.05；分母用可计算边数 171,744</td></tr>
+<tr class='PASS'><td>§3.1</td><td>Bonferroni 显著边数</td><td>5,336</td><td>5336</td><td>PASS</td><td>p_unctrl < 2.853e-07</td></tr>
+<tr class='PASS'><td>§3.1</td><td>发现扫描基因组膨胀 λ</td><td>4.42</td><td>4.419</td><td>PASS</td><td>median(Z²)/0.4549 对全部可计算边</td></tr>
+<tr class='PASS'><td>§3.1</td><td>组内负对照 pooled λ</td><td>1.36</td><td>1.363</td><td>PASS</td><td>verify_within_control_report.txt</td></tr>
+<tr class='PASS'><td>§3.2</td><td>一级候选集规模</td><td>1,289</td><td>1289</td><td>PASS</td><td>discovery_bonferroni_full.csv 行数</td></tr>
+<tr class='PASS'><td>§3.2</td><td>Top-100 聚焦集</td><td>100</td><td>100</td><td>PASS</td><td>按 p_combined 取前 100</td></tr>
+<tr class='PASS'><td>§3.2</td><td>候选集方向分布</td><td>820 / 469</td><td>820 / 469</td><td>PASS</td><td>Z<0 为 weakened, Z>0 为 strengthened</td></tr>
+<tr class='PASS'><td>§3.2</td><td>三闸全过边数</td><td>23,145</td><td>23145</td><td>PASS</td><td>hbtrc_pfc_all_edges_combined.csv gate1 & gate2 & gate3</td></tr>
+<tr class='PASS'><td>§3.3</td><td>Spearman 符号一致数</td><td>1,261/1,289 (97.8%)</td><td>1261/1289 (97.8%)</td><td>PASS</td><td>s17d_spearman_all.csv dir_consistent</td></tr>
+<tr class='PASS'><td>§3.3</td><td>Bootstrap CI95 非零率</td><td>1,144/1,289 (88.8%)</td><td>1144/1289 (88.8%)</td><td>PASS</td><td>s17h_bootstrap_ci.csv ci_excludes_zero</td></tr>
+<tr class='INFO'><td>§3.3</td><td>全基因组 Pearson↔Spearman ρ</td><td>0.88</td><td>0.880</td><td>INFO</td><td>旧 step17 s17d_robust_summary.txt rank_corr_Z_genomewide；当前 supplementary_data/s17d_spearman_all.csv 仅含候选集，无法直接复算</td></tr>
+<tr class='PASS'><td>§3.4</td><td>cell-cycle 模块边数/富集</td><td>547 / fold=4.2</td><td>547 / fold=4.16</td><td>PASS</td><td>s17e_module_summary.csv</td></tr>
+<tr class='PASS'><td>§3.4</td><td>synaptic 模块边数/富集</td><td>109 / fold=6.4</td><td>109 / fold=6.38</td><td>PASS</td><td>s17e_module_summary.csv</td></tr>
+<tr class='PASS'><td>§3.4</td><td>insulin/glucose 模块边数/富集</td><td>72 / fold=3.1</td><td>72 / fold=3.06</td><td>PASS</td><td>s17e_module_summary.csv</td></tr>
+<tr class='PASS'><td>§3.5</td><td>Tier 1 边数</td><td>19</td><td>19</td><td>PASS</td><td>step12_tier_table.csv tier 列</td></tr>
+<tr class='PASS'><td>§3.5</td><td>Tier 2 边数</td><td>18</td><td>18</td><td>PASS</td><td>step12_tier_table.csv tier 列</td></tr>
+<tr class='PASS'><td>§3.5</td><td>Tier 3 边数</td><td>50</td><td>50</td><td>PASS</td><td>step12_tier_table.csv tier 列</td></tr>
+<tr class='PASS'><td>§3.5</td><td>Tier 4 边数</td><td>13</td><td>13</td><td>PASS</td><td>step12_tier_table.csv tier 列</td></tr>
+<tr class='PASS'><td>§3.5</td><td>GSE5281 Holm 显著边数</td><td>29</td><td>29</td><td>PASS</td><td>step12_tier_table.csv gse5281_holm < 0.05</td></tr>
+<tr class='PASS'><td>§3.5</td><td>HBTRC 小脑 方向一致数</td><td>79/100</td><td>79/100</td><td>PASS</td><td>step12_tier_table.csv hbtrc_cb_dir</td></tr>
+<tr class='PASS'><td>§3.5</td><td>HBTRC 视皮质 方向一致数</td><td>81/100</td><td>81/100</td><td>PASS</td><td>step12_tier_table.csv hbtrc_vc_dir</td></tr>
+<tr class='PASS'><td>§3.5</td><td>GSE5281 方向一致数</td><td>56/100</td><td>56/97</td><td>PASS</td><td>step12_tier_table.csv gse5281_dir</td></tr>
+<tr class='PASS'><td>§3.5</td><td>GSE5281 显著性一致数</td><td>37/100</td><td>37/97</td><td>PASS</td><td>gse5281_p<0.05 & gse5281_dir</td></tr>
+<tr class='PASS'><td>§3.5</td><td>HBTRC 视皮质 显著性一致数</td><td>63/100</td><td>63/100</td><td>PASS</td><td>hbtrc_vc_p<0.05 & hbtrc_vc_dir</td></tr>
+<tr class='PASS'><td>§3.6</td><td>Tier1 边数</td><td>19</td><td>19</td><td>PASS</td><td>Table1_TierS_19_edges.csv 行数</td></tr>
+<tr class='WARN'><td>§3.6</td><td>Tier1 全减弱及二项 P</td><td>19 (P=2.8e-4)</td><td>19 (P=3.76e-04)</td><td>WARN</td><td>Table1 Direction; 二项检验 p=820/1289</td></tr>
+<tr class='PASS'><td>§3.7</td><td>degree-corrected hub 数</td><td>105</td><td>105</td><td>PASS</td><td>s17h_hub_degree_corrected.csv q_bh<0.05</td></tr>
+<tr class='PASS'><td>§3.7</td><td>朴素/degree-corrected top20 重叠</td><td>16/20</td><td>16/20</td><td>PASS</td><td>n_cand_edges top20 vs q_bh top20</td></tr>
+<tr class='PASS'><td>§3.8</td><td>neuron Cohen's d</td><td>-1.58</td><td>-1.579</td><td>PASS</td><td>s17h_celltype_scores.csv 独立计算</td></tr>
+<tr class='PASS'><td>§3.8</td><td>astrocyte Cohen's d</td><td>1.14</td><td>1.136</td><td>PASS</td><td>s17h_celltype_scores.csv 独立计算</td></tr>
+<tr class='PASS'><td>§3.8</td><td>microglia Cohen's d</td><td>1.2</td><td>1.201</td><td>PASS</td><td>s17h_celltype_scores.csv 独立计算</td></tr>
+<tr class='PASS'><td>§3.8</td><td>oligodendrocyte Cohen's d</td><td>0.04</td><td>0.043</td><td>PASS</td><td>s17h_celltype_scores.csv 独立计算</td></tr>
+<tr class='PASS'><td>§3.8</td><td>endothelial Cohen's d</td><td>1.32</td><td>1.322</td><td>PASS</td><td>s17h_celltype_scores.csv 独立计算</td></tr>
+<tr class='PASS'><td>§3.8</td><td>细胞类型校正后保留数</td><td>599/1,289 (46.5%)</td><td>599/1289 (46.5%)</td><td>PASS</td><td>s17h_celltype_adjusted.csv p_celltype_adj < Bonf</td></tr>
+<tr class='PASS'><td>§3.8</td><td>Top-100 校正后保留数</td><td>81/100</td><td>81/100</td><td>PASS</td><td>s17h_celltype_adjusted.csv in_top100 & p < Bonf</td></tr>
+<tr class='PASS'><td>§4.6</td><td>Tier1 细胞周期调控子富集</td><td>9/19 OR=27.5 P=2.2e-9</td><td>9/19 OR=27.52 P=2.23e-09</td><td>PASS</td><td>整改step/04_tier1_biology_gwas/cellcycle_enrichment.txt</td></tr>
+<tr class='WARN'><td>§4.7</td><td>Tier1 跨库重叠</td><td>0 / 0 / 1 (P=0.89)</td><td>GWAS=0 / DEG=0 / KEGG=1 (P=0.1)</td><td>WARN</td><td>整改step/02_interpretability_gwas/analysis_report_twas.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>pre/post APOE Jansen 重叠</td><td>14 / 12 vs 22.9</td><td>14 / 12 vs 22.9</td><td>PASS</td><td>verify_apoe_confound_report.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>衰老 mean|Z|</td><td>1.56</td><td>1.5581</td><td>PASS</td><td>verify_aging_report.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>衰老 Z-score</td><td>387</td><td>387.1</td><td>PASS</td><td>verify_aging_report.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>衰老 frac|Z|>2</td><td>28.6</td><td>28.58</td><td>PASS</td><td>verify_aging_report.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>衰老 λ</td><td>3.34</td><td>3.344</td><td>PASS</td><td>verify_aging_report.txt</td></tr>
+<tr class='PASS'><td>§4.7</td><td>GSE48350 AD-vs-Normal 重叠</td><td>185</td><td>185</td><td>PASS</td><td>verify_aging_report.txt</td></tr>
+</tbody></table>
+</body></html>

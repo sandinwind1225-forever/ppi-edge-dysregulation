@@ -1,0 +1,46 @@
+﻿[    0.0s] Step 12 self-test starting
+[    0.0s] 
+--- Test 1: Output files exist ---
+  [PASS] final_candidate_list.txt exists: 
+  [PASS] final_report_draft.md exists: 
+[    0.0s] 
+--- Test 2: Files are non-empty ---
+  [PASS] final_candidate_list.txt non-empty: 
+  [PASS] final_report_draft.md non-empty: 
+[    0.0s] 
+--- Test 3: Tier distribution ---
+  [PASS] tier counts sum to 100: total=100
+  [PASS] tier counts include S/N/R/E/D: counts={'R': 50, 'S': 19, 'N': 18, 'D': 10, 'E': 3}
+[    0.0s] 
+--- Test 4: Tier S validation ---
+  [PASS] Tier S: Holm p<0.05 and direction consistent: n=19
+[    0.0s] 
+--- Test 5: Tier D validation ---
+python : G:\My code\20260729 PPI 锚定边上的分子共表达状态扰动\step12_最终候选清单与报告\step12_selftest.py:156: FutureWarning: Downcasting obj
+ect dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_object
+s(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+At line:15 char:8546
++ ... 最终候选清单与报告"; python step12_selftest.py > step12_selftest_report.txt 2> ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (G:\My code\2026...asting', True)`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  dir_inconsistent = tier_d['gse5281_dir_consistent'].fillna(False).astype(bool) == False
+  [PASS] Tier D: not GSE5281 nominal sig + direction consistent: n=10
+[    0.0s] 
+--- Test 6: Report tier counts match data ---
+  [PASS] Report tier S count: report=19, actual=19
+  [PASS] Report tier N count: report=18, actual=18
+  [PASS] Report tier R count: report=50, actual=50
+  [PASS] Report tier E count: report=3, actual=3
+  [PASS] Report tier D count: report=10, actual=10
+[    0.0s] 
+--- Test 7: Holm adjusted p >= raw p ---
+  [PASS] Holm p >= raw p for all GSE5281 edges: 
+[    0.0s] 
+--- Test 8: No candidate lost during merge ---
+  [PASS] disc rows remain 100 after merges: 
+[    0.0s] 
+============================================================
+[    0.0s] Step 12 self-test: 15/15 passed
+[    0.0s] ============================================================

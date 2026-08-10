@@ -1,0 +1,88 @@
+﻿[    0.0s] Step 10: 验证集数据准备
+[    0.0s] ============================================================
+[    0.0s] Loaded sample_labels.csv: 548 entries
+[    0.0s] === Loading HBTRC cerebellum ===
+[    0.0s]   Reading AD file: GN362_MeanDataAnnotated_rev081815.txt
+[    1.9s]   AD shape: (40638, 322), sample cols: 307
+[    1.9s]   Reading Normal file: GN361_MeanDataAnnotated_rev081815.txt
+[    2.6s]   Normal shape: (40638, 147), sample cols: 132
+[    2.6s]   AD samples: 307, Normal samples: 132
+[    2.9s]   Combined probe-level matrix: (81276, 453)
+[    3.0s]   After filter (gene symbol not empty): (79100, 453)
+[    3.3s]   Gene-level expression: (34647, 439)
+[    3.3s]   Note: 32 samples inferred from filename (not in PFC labels)
+[    3.3s]   Labels: AD=307, Normal=132
+[    3.3s]   APOE proxy: 439 samples, range [-0.574, 0.396]
+[   20.1s]   Saved HBTRC Cerebellum outputs
+[   20.1s] === Loading HBTRC visual_cortex ===
+[   20.1s]   Reading AD file: GN365_MeanDataAnnotated_rev081815.txt
+[   21.6s]   AD shape: (40638, 243), sample cols: 228
+[   21.6s]   Reading Normal file: GN364_MeanDataAnnotated_rev081815.txt
+[   22.5s]   Normal shape: (40638, 148), sample cols: 133
+[   22.5s]   AD samples: 228, Normal samples: 133
+[   22.8s]   Combined probe-level matrix: (81276, 375)
+[   22.9s]   After filter (gene symbol not empty): (79100, 375)
+[   23.1s]   Gene-level expression: (34647, 361)
+[   23.1s]   Note: 14 samples inferred from filename (not in PFC labels)
+[   23.1s]   Labels: AD=228, Normal=133
+[   23.1s]   APOE proxy: 361 samples, range [-0.681, 0.887]
+[   36.8s]   Saved HBTRC Visual Cortex outputs
+[   36.8s] === Loading GSE48350 ===
+[   36.8s]   Reading series matrix...
+[   38.1s]   Loaded: (54676, 254)
+[   38.1s]   Samples in matrix: 253
+[   38.1s]   Probe->symbol dict: 43048
+[   38.1s]   Probes mapped to gene: 43048/54676
+[   38.3s]   Gene-level matrix: (20782, 253)
+[   38.3s]   Reading metadata for labels...
+[   38.3s]   Characteristics lines: 6
+[   38.3s]   Labeled samples: 173
+[   38.3s]   Labels: AD=33, Normal=140, Unknown=0
+[   38.3s]   Region distribution:
+region  group 
+EC      AD         8
+        Normal    31
+HIP     AD         8
+        Normal    35
+PCG     AD         8
+        Normal    35
+SFG     AD         9
+        Normal    39
+[   38.3s]   Gene expression filtered to labeled samples: (20782, 173)
+[   38.3s]   APOE proxy: 173 samples, range [0.245, 2.505]
+[   42.3s]   Saved GSE48350 (all labeled) outputs
+[   42.3s]   EC subset derived from full: (39, 20782), 39 labels, 39 APOE
+[   43.1s]   Saved GSE48350 (EC subset) outputs
+[   43.1s] === Loading GSE5281 ===
+[   43.1s]   Reading series matrix (74 MB)...
+[   43.1s]   Initial check shape: (5, 162)
+[   43.1s]   Columns preview: ['ID_REF', 'GSM119615', 'GSM119616', 'GSM119617', 'GSM119618']
+[   43.8s]   Loaded: (54676, 162)
+[   43.8s]   Samples: 161
+[   43.8s]   Probe->symbol dict: 43048
+[   43.8s]   Probes mapped to gene: 43048/54676
+[   43.9s]   Gene-level matrix: (20782, 161)
+[   43.9s]   Reading metadata for labels...
+[   44.1s]   Sample IDs in header: 161
+[   44.1s]   Disease states: 161, Regions: 161, Titles: 161
+[   44.1s]   Labels: AD=87, Normal=74, Unknown=0
+[   44.1s]   Region distribution:
+region  group 
+EC      AD        10
+        Normal    13
+HIP     AD        10
+        Normal    13
+MTG     AD        16
+        Normal    12
+PC      AD         9
+        Normal    13
+SFG     AD        23
+        Normal    11
+VC      AD        19
+        Normal    12
+[   44.1s]   APOE proxy: 161 samples, range [45.410, 1182.984]
+[   47.2s]   Saved GSE5281 (all regions) outputs
+[   47.2s]   EC subset derived from full: (23, 20782), 23 labels, 23 APOE
+[   47.7s]   Saved GSE5281 (EC subset) outputs
+[   47.7s] ============================================================
+[   47.7s] Step 10 done.

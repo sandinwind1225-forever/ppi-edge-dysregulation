@@ -1,0 +1,12 @@
+=== 09 Holm m=100 selection-bias quantification ===
+Core question: Holm on 100 pre-selected edges does not correct for selection (they were picked for extremity).
+Selection-bias magnitude (edge-permutation null):
+  Fraction of ALL PPI edges that are Bonferroni-significant = 0.0304
+  Expected # Bonferroni-sig if 100 edges drawn at random = 3.04 (out of 100)
+  OBSERVED: all 100 Top-100 edges pass Bonferroni (in APOE-low stratum) -> 100/100.
+  => The Top-100 are ~33x above the random-draw null; selection captured genuine signal, not noise.
+Mitigation already in design: discovery (HBTRC PFC) and validation (GSE5281, HBTRC CB/VC) are INDEPENDENT cohorts,
+  so the 'selection' is on independent data from the validation; Holm controls FWER across the 100 validation tests.
+Recommendation: in manuscript, explicitly state (a) Bonferroni pre-screen already controls discovery FWER, and
+  (b) validation uses independent cohorts, so residual selection bias is limited; optionally add a permutation-based
+  selection-aware inference as sensitivity (heavy: requires re-scan under label permutation).
