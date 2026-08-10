@@ -1,0 +1,6 @@
+=== 07 Bonferroni vs BH vs BY (on p_unctrl, m=175263) ===
+Bonferroni threshold = 2.853e-07 -> discoveries = 5336
+BH (FDR=0.05) discoveries = 46625
+BY (FDR=0.05) discoveries = 5014
+Expected false positives under global null: Bonferroni ~ 0.05 ; BH ~ FDR*null_prop*m
+Ratio BH/Bonferroni discoveries = 8.74

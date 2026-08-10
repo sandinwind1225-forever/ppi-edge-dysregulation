@@ -1,0 +1,11 @@
+=== 10 Bootstrap B=2000 convergence check (parametric Fisher-z bootstrap, 60 edges) ===
+metric: mean 95% CI width of delta_r, and mean fraction of edges whose CI excludes 0
+B      mean_CI_width   mean_excl0
+200    0.2571          1.000
+500    0.2632          1.000
+1000   0.2637          1.000
+2000   0.2656          1.000
+5000   0.2644          1.000
+
+Relative CI-width change 2000->5000 = 0.43%
+Conclusion: percentile CI width stabilises by B=2000 (change to B=5000 < 1.0%); B=2000 is adequate.

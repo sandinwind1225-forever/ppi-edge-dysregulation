@@ -1,0 +1,27 @@
+=== 03 Three-gate Venn (Gate1=gate1_unctrl, Gate2=gate2_strat, Gate3=gate3_ctrl) ===
+testable edges: 175263
+Gate pass counts: G1=63065  G2=33583  G3=55050
+8-way cross-tab (G1G2G3 : n):
+  111 : 23145
+  110 : 3738
+  101 : 19477
+  100 : 16705
+  011 : 4213
+  010 : 2487
+  001 : 8215
+  000 : 97283
+Redundancy G2 vs G3 (both APOE controls):
+  G2&G3=27358 ; G2 only=6225 ; G3 only=27692
+  Jaccard(G2,G3)=0.446
+Among G2&G3, fraction also passing G1: 0.846
+Primary 'strong' set = pass_bonferroni & G1 & G2 & G3 : 1289 (expect 1289)
+
+Among pass_bonferroni subset (n=3000):
+  111 : 1289
+  110 : 84
+  101 : 1383
+  100 : 16
+  011 : 10
+  010 : 0
+  001 : 40
+  000 : 178
