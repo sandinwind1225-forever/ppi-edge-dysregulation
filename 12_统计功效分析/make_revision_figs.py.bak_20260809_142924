@@ -1,0 +1,209 @@
+# -*- coding: utf-8 -*-
+"""
+生成两条新证据图（不修改论文，只出图）：
+  1. FigS5_aging_positivecontrol.png  —— 评论3 衰老阳性对照 (Fig S5)
+  2. Fig8_crossval_depletion.png     —— 评论2/§4.7 度匹配耗竭（数据驱动复算，非硬编码）(Fig 8)
+"""
+import csv, os, re, ast, numpy as np, pandas as pd
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy import stats
+
+BASE = 'G:/My code/20260729 PPI 锚定边上的分子共表达状态扰动'
+STEP03 = os.path.join(BASE, '02_PPI边宇宙构建', 'step03_PPI边宇宙构建', 'discovery_edge_list.csv')
+STEP09 = os.path.join(BASE, '05_多重检验与候选裁决', 'step09_综合排名与候选筛选', 'discovery_bonferroni_full.csv')
+XLSX   = os.path.join(BASE, '10_交叉验证', '02_interpretability_gwas', 'Jansen2019_SuppTable.xlsx')
+AGE_EXPR = os.path.join(BASE, '07_独立复制与证据分级', 'step10_验证集数据准备', 'validation_gse48350_all_expr_gene.csv')
+AGE_LAB = os.path.join(BASE, '07_独立复制与证据分级', 'step10_验证集数据准备', 'validation_gse48350_all_labels.csv')
+AGE_RAW = os.path.join(BASE, 'data', 'GSE48350', 'GSE48350_series_matrix.txt')
+FIGDIR = os.path.join(BASE, '论文写作', 'figures_en')
+SRC_REVIEW2 = os.path.join(BASE, '11_阳性和阴性对照', 'verify_review2.py')
+
+OUT = []
+def log(s=''):
+    OUT.append(str(s)); print(s)
+
+# ---------------------------------------------------------------------------
+# 参考集与度匹配耗竭复算（数据驱动，替代原硬编码常量）
+# ---------------------------------------------------------------------------
+def load_reference_sets():
+    # 单一真相源：从 verify_review2.py 提取 DEG_RNASEQ / KEGG_AD 基因集（与意见2验证同源）
+    with open(SRC_REVIEW2, encoding='utf-8') as f:
+        tree = ast.parse(f.read())
+    out = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in ('KEGG_AD', 'DEG_RNASEQ'):
+                    split_call = node.value.args[0]
+                    const = split_call.func.value
+                    out[t.id] = set(const.value.split())
+    return out['DEG_RNASEQ'], out['KEGG_AD']
+
+def load_jansen(xlsx):
+    df = pd.read_excel(xlsx, sheet_name='Table S13', header=None)
+    genes = set()
+    for i in range(4, len(df)):
+        g = df.iloc[i, 1]
+        if g and str(g).strip():
+            genes.add(str(g).strip().upper())
+    return genes
+
+def compute_depletion():
+    # §4.7 度匹配耗竭：从边宇宙(step03)与主候选(step09)动态复算三组数。
+    # 与 verify_review2.py 意见2 同源：edge级 5000 次置换，seed=20260731。
+    DEG_RNASEQ, KEGG_AD = load_reference_sets()
+    all_genes = set(); uni_edges = []
+    with open(STEP03, newline='', encoding='utf-8-sig') as f:
+        r = csv.reader(f); next(r)
+        for row in r:
+            a, b = row[0].strip(), row[1].strip()
+            if not a or not b: continue
+            all_genes.add(a); all_genes.add(b)
+            uni_edges.append((a, b))
+    gene_list = sorted(all_genes); g2i = {g: i for i, g in enumerate(gene_list)}
+    N = len(gene_list)
+    uni_arr = np.array([[g2i[a], g2i[b]] for a, b in uni_edges], dtype=np.int32)
+    M = uni_arr.shape[0]
+    primary_edges = []
+    with open(STEP09, newline='', encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f):
+            a, b = row['source'].strip(), row['target'].strip()
+            if a and b: primary_edges.append((a, b))
+    P = len(primary_edges)
+    primary_genes = set(g for a, b in primary_edges for g in (a, b))
+    n_genes_cand = len(primary_genes)
+    JANSEN = load_jansen(XLSX)
+    refs = {
+        'Jansen GWAS (germline)': JANSEN & all_genes,
+        'RNA-seq DEG (expression)': DEG_RNASEQ & all_genes,
+        'KEGG AD pathway': KEGG_AD & all_genes,
+    }
+    obs = {name: len(primary_genes & gset) for name, gset in refs.items()}
+    hyper_exp = {name: n_genes_cand * len(gset) / N for name, gset in refs.items()}
+    rng = np.random.default_rng(20260731)
+    n_perm = 5000
+    ref_bool = {name: np.zeros(N, dtype=bool) for name in refs}
+    for name, gset in refs.items():
+        for g in gset: ref_bool[name][g2i[g]] = True
+    perm = {name: np.empty(n_perm, dtype=np.int64) for name in refs}
+    for it in range(n_perm):
+        idx = rng.choice(M, size=P, replace=False)
+        genes = np.unique(uni_arr[idx].ravel())
+        for name in refs:
+            perm[name][it] = int(ref_bool[name][genes].sum())
+    deg_exp = {name: float(perm[name].mean()) for name in refs}
+    order = ['Jansen GWAS (germline)', 'RNA-seq DEG (expression)', 'KEGG AD pathway']
+    return ([obs[n] for n in order],
+            [round(hyper_exp[n], 1) for n in order],
+            [round(deg_exp[n], 1) for n in order])
+
+# ---------------------------------------------------------------------------
+# 图2(Fig8)：§4.7 度匹配耗竭 —— 数据驱动复算（与 verify_review2.py 意见2同源）
+# ---------------------------------------------------------------------------
+sets = ['Jansen GWAS', 'RNA-seq DEG', 'KEGG AD']
+observed, hyper, degmatch = compute_depletion()
+log(f'[Fig8] 动态复算: observed={observed} hyper={hyper} degmatch={degmatch}')
+fig2, ax2 = plt.subplots(figsize=(7.2, 4.8))
+x = np.arange(len(sets)); w = 0.26
+ax2.bar(x-w, observed, w, label='Observed overlap', color='#1f77b4')
+ax2.bar(x, hyper, w, label='Hypergeometric expected', color='#aec7e8')
+ax2.bar(x+w, degmatch, w, label='Degree-matched expected', color='#ff7f0e')
+for xi, (o, h, d) in enumerate(zip(observed, hyper, degmatch)):
+    ax2.text(xi-w, o+1.5, str(o), ha='center', fontsize=8)
+    ax2.text(xi, h+1.5, f'{h:.1f}', ha='center', fontsize=8)
+    ax2.text(xi+w, d+1.5, f'{d:.1f}', ha='center', fontsize=8)
+ax2.set_xticks(x); ax2.set_xticklabels(sets)
+ax2.set_ylabel('Candidate endpoint-gene overlap')
+ax2.set_title('§4.7 cross-validation: degree-matched DEPLETION\n(observed < degree-matched expected for all three layers)')
+ax2.legend(fontsize=8)
+fig2.tight_layout()
+p2 = os.path.join(FIGDIR, 'Fig8_crossval_depletion.png')
+fig2.savefig(p2, dpi=150)
+log(f'[完成] {p2}')
+
+# ---------------------------------------------------------------------------
+# 图1：衰老阳性对照
+# ---------------------------------------------------------------------------
+os.makedirs(FIGDIR, exist_ok=True)
+log('='*70)
+log('衰老阳性对照 |Z| 分布复算（GSE48350 old vs young，同法）')
+log('='*70)
+expr = pd.read_csv(AGE_EXPR, index_col=0)
+lab = pd.read_csv(AGE_LAB, index_col=0)
+samples = list(expr.index); genes = list(expr.columns)
+E = np.ascontiguousarray(expr.values, dtype=np.float64)
+gene_idx = {g: i for i, g in enumerate(genes)}
+
+lines = open(AGE_RAW, encoding='utf-8').read().splitlines()
+for i, l in enumerate(lines):
+    if l.startswith('ID_REF') or l.startswith('"ID_REF"'):
+        hdr = i; break
+sids = re.findall(r'GSM\d+', lines[hdr])
+char = [l for l in lines if l.startswith('!Sample_characteristics_ch1')]
+ageline = [l for l in char if l.split('\t')[1].strip('"').startswith('age (yrs)')][0]
+age = [p.strip('"').strip() for p in ageline.split('\t')[1:]]
+ages = np.array([int(re.search(r'(\d+)', age[k]).group(1)) for k in range(len(samples))])
+
+edges = []
+with open(STEP03, newline='', encoding='utf-8-sig') as f:
+    r = csv.reader(f); next(r)
+    for row in r:
+        a, b = row[0].strip(), row[1].strip()
+        if a in gene_idx and b in gene_idx:
+            edges.append((a, b))
+M = len(edges)
+ei = np.array([gene_idx[a] for a, b in edges]); ej = np.array([gene_idx[b] for a, b in edges])
+
+reg = np.array(lab['region'].tolist())
+cort = np.isin(reg, ['SFG', 'PCG', 'HIP'])
+young = cort & (ages <= 50); old = cort & (ages >= 75)
+ny, no = int(young.sum()), int(old.sum())
+
+def edge_z(E, maskA, maskB):
+    A = E[maskA]; B = E[maskB]
+    nA, nB = A.shape[0], B.shape[0]
+    cA = A - A.mean(0); cB = B - B.mean(0)
+    sA = np.sqrt((cA**2).sum(0)/(nA-1)); sB = np.sqrt((cB**2).sum(0)/(nB-1))
+    rA = np.clip((cA[:, ei]*cA[:, ej]).sum(0)/((nA-1)*sA[ei]*sB[ej]), -0.9999, 0.9999)
+    rB = np.clip((cB[:, ei]*cB[:, ej]).sum(0)/((nB-1)*sB[ei]*sB[ej]), -0.9999, 0.9999)
+    return (np.arctanh(rB)-np.arctanh(rA))/np.sqrt(1/(nA-3)+1/(nB-3))
+
+Z_age = edge_z(E, young, old); absZ = np.abs(Z_age)
+mean_absZ = float(absZ.mean()); frac2 = float((absZ>2).mean()); frac3 = float((absZ>3).mean())
+null_mu = np.sqrt(2/np.pi); null_se = null_mu/np.sqrt(M)
+zscore = (mean_absZ-null_mu)/null_se
+lam_age = float(np.median(Z_age**2)/0.4549)
+log(f'  young(n={ny}) vs old(n={no})；边宇宙 M={M:,}')
+log(f'  mean|Z|={mean_absZ:.3f} (零模型 {null_mu:.3f})  Z={zscore:.1f}  λ={lam_age:.2f}')
+log(f'  frac|Z|>2={frac2*100:.2f}% (零模型 4.55%)  frac|Z|>3={frac3*100:.2f}% (零模型 0.27%)')
+
+fig, ax = plt.subplots(1, 2, figsize=(11.5, 4.6))
+ax[0].hist(absZ, bins=80, density=True, color='#fc8d59', alpha=0.75,
+           label=f'Aging rewiring |Z| (n={M:,})')
+zgrid = np.linspace(0, 6, 400)
+halfnorm = np.sqrt(2/np.pi)*np.exp(-0.5*zgrid**2)
+ax[0].plot(zgrid, halfnorm, 'k-', lw=1.8, label='Null |Z| (N(0,1))')
+ax[0].axvline(2, color='grey', ls=':', lw=1)
+ax[0].set_xlabel(r'$|Z|$'); ax[0].set_ylabel('density')
+ax[0].set_title(f'Aging positive control: |Z| right-shift\nmean|Z|={mean_absZ:.2f} vs {null_mu:.2f} (Z={zscore:.0f}); λ={lam_age:.2f}')
+ax[0].legend(fontsize=8)
+labels_b = ['Null\n(N(0,1))', 'Aging\n(old vs young)', 'AD discovery\n(HBTRC)']
+vals_b = [4.55, frac2*100, 35.0]
+cols_b = ['#999999', '#fc8d59', '#d7301f']
+b = ax[1].bar(labels_b, vals_b, color=cols_b)
+for rect, v in zip(b, vals_b):
+    ax[1].text(rect.get_x()+rect.get_width()/2, v+0.6, f'{v:.1f}%', ha='center', fontsize=9)
+ax[1].set_ylabel('fraction of edges with |Z|>2 (%)')
+ax[1].set_title('Method lights up real rewiring\n(positive control, not blind)')
+ax[1].set_ylim(0, max(vals_b)*1.18)
+fig.tight_layout()
+p1 = os.path.join(FIGDIR, 'FigS5_aging_positivecontrol.png')
+fig.savefig(p1, dpi=150)
+log(f'[完成] {p1}')
+
+report = os.path.join(BASE, '12_统计功效分析', 'make_revision_figs_report.txt')
+with open(report, 'w', encoding='utf-8') as f:
+    f.write('\n'.join(OUT))
+log(f'[完成] 报告已写入：{report}')

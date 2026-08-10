@@ -1,0 +1,28 @@
+=== 13 Power analysis (two-sample correlation difference, n_AD=383, n_NO=165) ===
+SE(delta_z)=sqrt(1/(n1-3)+1/(n2-3))=0.0938
+
+Baseline r_NO=0.3:
+  Delta r=0.1 -> power(Bonf a=2.85e-7)=0.000  power(nom a=0.05)=0.229
+  Delta r=0.2 -> power(Bonf a=2.85e-7)=0.005  power(nom a=0.05)=0.724
+  Delta r=0.3 -> power(Bonf a=2.85e-7)=0.148  power(nom a=0.05)=0.983
+  Delta r=0.4 -> power(Bonf a=2.85e-7)=0.791  power(nom a=0.05)=1.000
+  Delta r=0.5 -> power(Bonf a=2.85e-7)=0.999  power(nom a=0.05)=1.000
+  Delta r for 80% power: Bonferroni=0.401 ; nominal=0.217
+
+Baseline r_NO=0.5:
+  Delta r=0.1 -> power(Bonf a=2.85e-7)=0.000  power(nom a=0.05)=0.335
+  Delta r=0.2 -> power(Bonf a=2.85e-7)=0.041  power(nom a=0.05)=0.924
+  Delta r=0.3 -> power(Bonf a=2.85e-7)=0.765  power(nom a=0.05)=1.000
+  Delta r=0.4 -> power(Bonf a=2.85e-7)=1.000  power(nom a=0.05)=1.000
+  Delta r=0.5 -> power(Bonf a=2.85e-7)=1.000  power(nom a=0.05)=1.000
+  Delta r for 80% power: Bonferroni=0.304 ; nominal=0.171
+
+Baseline r_NO=0.7:
+  Delta r=0.1 -> power(Bonf a=2.85e-7)=0.004  power(nom a=0.05)=0.693
+  Delta r=0.2 -> power(Bonf a=2.85e-7)=0.906  power(nom a=0.05)=1.000
+  Delta r=0.3 -> power(Bonf a=2.85e-7)=1.000  power(nom a=0.05)=1.000
+  Delta r=0.4 -> power(Bonf a=2.85e-7)=1.000  power(nom a=0.05)=1.000
+  Delta r=0.5 -> power(Bonf a=2.85e-7)=1.000  power(nom a=0.05)=1.000
+  Delta r for 80% power: Bonferroni=0.191 ; nominal=0.111
+
+Note: n_AD/n_NO imbalance (383 vs 165) reduces power vs balanced design; SE dominated by smaller n_NO.
