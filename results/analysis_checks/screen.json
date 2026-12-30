@@ -1,0 +1,13 @@
+{
+  "n_ad": 87,
+  "n_ctrl": 74,
+  "median_ctrl": 0.26721881558930227,
+  "median_ad": 0.033613816456896956,
+  "negative": 0.8015433333333334,
+  "covered": 96,
+  "same": 67,
+  "historical_118553_n": 95,
+  "covered_118553": 40,
+  "historical_118553_same": 45,
+  "historical_118553_joint": 4
+}

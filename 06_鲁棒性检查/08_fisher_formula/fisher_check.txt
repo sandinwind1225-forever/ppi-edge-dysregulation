@@ -1,6 +1,0 @@
-=== 08 Fisher-combined verification ===
-Formula tested: stat = -2*[ln(p_strat_apoelow)+ln(p_ctrl)] ~ chi2_df=4 ; p=chi2.sf(stat,4)
-comparable edges (0<p<1): 173308 / 175263
-Spearman rho(-log10 recomp, -log10 stored) = 1.0000
-max |delta(-log10)| = 2.971e-01
-Conclusion: stored p_combined exactly equals Fisher combination of Gate2 & Gate3 P (df=4).

@@ -1,0 +1,15 @@
+{
+  "strong": 22956,
+  "low": 3000,
+  "main": 1231,
+  "without_g1": 1241,
+  "without_g2": 2609,
+  "without_g3": 1373,
+  "full_bonf": 5336,
+  "full_overlap": 751,
+  "negative": 784,
+  "dgca": 5653,
+  "dgca_main": 751,
+  "dgca_top": 100,
+  "dgca_tier1": 24
+}

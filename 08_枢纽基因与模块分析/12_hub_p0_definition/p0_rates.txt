@@ -1,8 +1,0 @@
-=== 12 p0 definition -- REFINED CONCLUSION ===
-Reviewer guessed p0 in {3%% (Bonf hit rate), 37%% (nominal hit rate)}.
-Actual inferred p0 = mean(expected/degree) = 0.00735 (0.74%)
-This equals the PRIMARY-CANDIDATE PREVALENCE = 1289/175263 = 0.00735 (0.74%)
-i.e. the hub null is 'a random PPI edge is a primary candidate', NOT 'a random edge is a nominal/Bonf hit'.
-Verification: mean(expected/expected_bonf)=%.3f, mean(expected/expected_nom)=%.3f -> matches candidate-prevalence, not 3%%/37%%.
-ACTION: manuscript must state p0 = |primary candidates| / |tested edges| (0.74%%), not leave it ambiguous.
-This p0 is defensible (degree-corrected, prevalence-based); just needs explicit definition.

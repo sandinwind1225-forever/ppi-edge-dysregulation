@@ -1,5 +1,0 @@
-reference,layer,set_size,candidate_overlap,cand_rate,expected,perm_p
-Jansen GWAS (germline SNP),genetic,144,12,0.93,14.47,0.7906
-TWAS (expression causal),expression,24,1,0.077,2.41,0.9232
-RNA-seq DEG (expression diff),expression,28,2,0.155,2.81,0.7878
-KEGG AD pathway (external),pathway,329,68,5.267,33.06,0.0

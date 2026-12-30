@@ -1,5 +1,0 @@
-name,layer,set_size,overlap,rate,obs_edge,p_edge,cand_genes
-Jansen GWAS (germline),genetic,144,0,0.0,0,1.0,32
-TWAS (expr. causal),expression,24,0,0.0,0,1.0,32
-RNA-seq DEG (expr. diff),expression,28,0,0.0,0,1.0,32
-KEGG AD pathway,pathway,329,1,3.12,1,0.8944,32

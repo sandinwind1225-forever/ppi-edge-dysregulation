@@ -1,0 +1,208 @@
+from common import *
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.backends.backend_pdf import PdfPages
+from PIL import Image
+figs=here/'figures'
+figs.mkdir(exist_ok=True)
+navy='#163751';teal='#00766F';blue='#33669C';red='#B04D2D';grey='#657586';light='#E9F1F5';pal=[teal,blue,'#BD7632','#7D638E']
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.titlesize':9,'axes.titleweight':'bold','axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#93A5B4','axes.labelcolor':navy,'text.color':navy,'xtick.color':navy,'ytick.color':navy,'axes.titlecolor':navy,'axes.axisbelow':True,'pdf.fonttype':42,'legend.frameon':False,'legend.fontsize':7.5})
+book=PdfPages(here/'Figures_review.pdf')
+def panel(a,s):a.set_title(s,loc='left',pad=10)
+def start(r,c,h,**kw):return plt.subplots(r,c,figsize=(7.25,h),layout='constrained',**kw)
+def savefig(f,n):
+    f.set_constrained_layout_pads(w_pad=.12,h_pad=.12,hspace=.09,wspace=.06)
+    f.savefig(figs/(n+'.png'),dpi=600)
+    f.savefig(figs/(n+'.pdf'))
+    book.savefig(f)
+    plt.close(f)
+    print(n,flush=True)
+def get(s):return read(out/(s+'.csv'))
+def js(s):return json.loads((out/(s+'.json')).read_text('utf8'))
+def bars(a,names,values,col=teal):
+    y=np.arange(len(names))
+    b=a.barh(y,values,color=col,height=.62)
+    a.set_yticks(y,names)
+    a.invert_yaxis()
+    a.bar_label(b,padding=3,fontsize=7)
+    a.set_xlim(0,max(values)*1.23)
+    a.grid(axis='x',color=light)
+top=prior(p3,'top100_main.csv')
+gates=js('gates')
+assert gates['main']==1231 and len(T)==24
+f,a=start(1,1,5.75)
+a.axis('off')
+a.set(xlim=(0,1),ylim=(0,1))
+for n,(title,sub) in enumerate([
+('PPI reference network','175,263 protein pairs   •   383 AD and 165 control prefrontal samples'),
+('Differential co-expression','171,744 testable edges   •   5,336 pooled Bonferroni hits (reference)'),
+('APOE expression sensitivity filters','22,956 pass all three gates   ∩   3,000 pass low-stratum Bonferroni'),
+('Candidate prioritisation','1,231 primary edges   →   Top 100 by combined log score'),
+('Cross-region consistency','Cerebellum and visual cortex   •   direction and nominal significance')]):
+    y=.986-n*.171
+    a.add_patch(FancyBboxPatch((.035,y-.123),.93,.115,boxstyle='round,pad=0.007,rounding_size=.012',fc=light if n!=3 else '#D9EEE9',ec='none'))
+    a.text(.078,y-.066,str(n+1),ha='center',va='center',size=14,weight='bold',color=teal)
+    a.text(.14,y-.046,title,size=10,weight='bold',va='center')
+    a.text(.14,y-.091,sub,size=8.3,va='center')
+    a.annotate('',(.5,y-.171),(.5,y-.13),arrowprops=dict(arrowstyle='-|>',color=grey,lw=1))
+for k,c in enumerate(pal):
+    a.text(.15+.235*k,.063,'Tier '+str(k+1)+'   '+str(sum(top.tier==k+1)),ha='center',va='center',color='white',weight='bold',bbox=dict(boxstyle='round,pad=.7',fc=c,ec='none'))
+savefig(f,'Figure1_workflow')
+f,axs=start(2,2,5)
+a,b,c,d=axs.flat
+e=E.dropna(subset=['Z'])
+a.scatter(e.diff_r,-e.log_p_unctrl/np.log(10),s=.4,c=blue,alpha=.25,rasterized=True)
+a.axhline(-np.log10(.05/len(E)),c=red,ls='--',lw=1)
+a.set(xlabel='Δr (AD − control)',ylabel='−log₁₀ P')
+panel(a,'a    Discovery scan')
+vals=np.sort(-e.log_p_unctrl/np.log(10))[::-1]
+xx=-np.log10((np.arange(len(vals))+.5)/len(vals))
+b.plot(xx,vals,c=teal,lw=1.4)
+b.plot([0,5.6],[0,5.6],ls='--',c=grey)
+b.set(xlabel='Expected −log₁₀ P',ylabel='Observed −log₁₀ P')
+panel(b,'b    Q–Q plot   λ = %.2f'%(np.median(e.Z**2)/stats.chi2.ppf(.5,1)))
+bars(c,['Three gates','Low-stratum filter','Intersection'],[gates[k] for k in ['strong','low','main']],[blue,grey,teal])
+panel(c,'c    Parallel filters')
+bars(d,['All gates','Omit gate 1','Omit gate 2','Omit gate 3'],[gates[k] for k in ['main','without_g1','without_g2','without_g3']],[teal,grey,grey,grey])
+panel(d,'d    Candidates after gate omission')
+savefig(f,'Figure2_discovery')
+f,(a,b)=start(2,1,6.3)
+df=get('fixed_modules').head(12).copy()
+yy=np.arange(len(df))
+a.barh(yy,df.within,color=teal,label='Both endpoints')
+a.barh(yy,df.crossing,left=df.within,color='#D69753',label='One endpoint')
+a.set_yticks(yy,['M%d   %s'%(x.module,x.label) for x in df.itertuples()],fontsize=7)
+a.invert_yaxis()
+for i,x in enumerate(df.incident):a.text(x+3,i,str(x),va='center',size=7)
+a.set(xlim=(0,305),xlabel='Distinct incident edges per set')
+a.legend(loc='lower right')
+panel(a,'a    Fixed gene sets from the earlier network')
+co=get('community_summary')
+b.bar(np.arange(1,len(co)+1),co.n,color=blue,width=.7)
+b.set(xticks=np.arange(1,len(co)+1),ylabel='Genes',xlabel='Community ID (ordered by size)')
+panel(b,'b    Louvain communities in the largest component   •   resolution 1.0')
+savefig(f,'Figure3_network')
+f,axs=start(2,2,5.2)
+a,b,c,d=axs.flat
+bg=get('regional_sensitivity')
+for ax,sel,title in [(a,[0,2],'a    Direction agreement'),(b,[1,3],'b    Same direction and P < 0.05')]:
+    sub=bg.iloc[sel]
+    for off,k,color,label in [(-.30,'obs',navy,'Observed'),(-.10,'mean',teal,'Relabelled'),(.10,'ppi_mean','#C68A42','PPI quintiles'),(.30,'fine_mean','#805D91','PPI rank bins')]:
+        rect=ax.bar(np.arange(2)+off,sub[k],width=.184,color=color,label=label)
+        ax.bar_label(rect,fmt='%.1f' if off!=-.30 else '%d',size=6.2,padding=2)
+    ax.set(xticks=[0,1],xticklabels=['Cerebellum','Visual cortex'],ylim=(0,100),ylabel='Edges per 100')
+    panel(ax,title)
+b.legend(ncol=2,loc='upper center',fontsize=6.7)
+bars(c,['Tier '+str(k) for k in range(1,5)],[sum(top.tier==k) for k in range(1,5)],pal)
+panel(c,'c    Cross-region grading')
+for k,col in enumerate(pal):
+    h=top[top.tier==k+1]
+    d.scatter(h.PFC_Z,h.VC_delta,s=15,c=col,label=str(k+1),alpha=.9)
+d.axhline(0,color=grey,lw=.6)
+d.axvline(0,color=grey,lw=.6)
+d.set(xlabel='Discovery Z',ylabel='Visual cortex Δr')
+panel(d,'d    Discovery and visual cortex')
+savefig(f,'Figure4_consistency')
+f,ax=start(1,3,7.9,sharey=True)
+for k,(a,r,title) in enumerate(zip(ax,['PFC','CB','VC'],['Prefrontal cortex','Cerebellum','Visual cortex'])):
+    panel(a,title)
+    a.axvline(0,c=grey,ls='--',lw=.8)
+    for i,(_,row) in enumerate(T.iterrows()):
+        if i%2==0:a.axhspan(i-.5,i+.5,color='#F2F6F8',zorder=-3)
+        a.plot([row[r+'_ci_low'],row[r+'_ci_high']],[i,i],lw=1.3,c=pal[k])
+        a.scatter(row[r+'_delta'],i,s=13,color=pal[k],zorder=3)
+    a.set(xlim=(-1.55,1.55),xticks=[-1,0,1],xlabel='Δr (95% CI)',ylim=(len(T)-.5,-.5))
+ax[0].set_yticks(range(len(T)),T.source+'–'+T.target)
+savefig(f,'Figure5_Tier1')
+f,ax=start(1,2,3)
+for a,branch,title in zip(ax,['primary','tier1'],['a    Primary set (1,239 genes)','b    Tier 1 (37 genes)']):
+    ex=get('external')
+    sub=ex[ex.branch==branch]
+    y=np.arange(3)
+    a.hlines(y,sub.lo,sub.hi,lw=3,color='#B3C7D3',label='Matched 95% range')
+    a.scatter(sub.expected_matched,y,s=32,c=blue,marker='|',label='Matched mean')
+    a.scatter(sub.observed,y+.08,s=25,c=red,label='Observed')
+    a.set_yticks(y,['GWAS','DEG','KEGG'])
+    a.set(ylim=(2.5,-.5),xlabel='Overlapping genes')
+    a.grid(axis='x',color=light)
+    panel(a,title)
+ax[0].legend(loc='upper right',fontsize=7)
+savefig(f,'Figure6_reference_overlap')
+
+f,(a,b)=start(1,2,3.5)
+sp=read(p3/'spearman_full.csv.gz')
+a.hexbin(sp.Z,sp.Z_spearman,gridsize=90,bins='log',cmap='Blues',mincnt=1,rasterized=True)
+a.set(xlabel='Pearson Z',ylabel='Spearman Z')
+panel(a,'a    All testable edges   ρ = %.2f'%stats.spearmanr(sp.Z,sp.Z_spearman).statistic)
+q=top.sort_values('PFC_delta')
+ix=np.arange(1,101)
+b.vlines(ix,q.PFC_ci_low,q.PFC_ci_high,color=np.where(q.PFC_ci_excludes_zero,teal,'#C37740'),lw=.8)
+b.plot(ix,q.PFC_delta,color=navy,lw=1.1)
+b.axhline(0,lw=.6,color=grey)
+b.set(xlabel='Top 100 ordered by Δr',ylabel='Discovery Δr (95% CI)')
+panel(b,'b    91 intervals exclude zero')
+savefig(f,'FigureS3_robustness')
+h=get('hub_all').dropna(subset=['q_ge3'])
+f,(a,b)=start(1,2,4.1)
+hit=h.q_ge3<.05
+for keep,col in [(~hit,'#B0C2CF'),(hit,red)]:
+    a.scatter(h.degree[keep],h.hits[keep],s=9,alpha=.65,c=col,rasterized=True)
+xx=np.geomspace(3,max(h.degree),80)
+a.plot(xx,xx*len(C)/len(E),ls='--',c=navy)
+a.set(xscale='log',xlabel='PPI degree',ylabel='Candidate edges')
+panel(a,'a    Degree correction   •   97 hubs')
+bars(b,h.gene[:15],h.hits[:15],blue)
+b.set_xlabel('Candidate edges')
+panel(b,'b    Leading hubs by binomial P')
+savefig(f,'FigureS4_hubs')
+f,ax=start(1,4,6.8)
+cm=LinearSegmentedColormap.from_list('dr',[blue,'#F7F8F6',red])
+for k,a in enumerate(ax):
+    q=top[top.tier==k+1].sort_values('PFC_delta')
+    dat=q[['PFC_delta','CB_delta','VC_delta']].values
+    im=a.imshow(dat,aspect='auto',vmin=-1.3,vmax=1.3,cmap=cm,interpolation='nearest')
+    a.set_xticks(range(3),['PFC','CB','VC'],fontsize=7)
+    a.set_yticks(range(len(q)),q.source+'–'+q.target,fontsize=5.5)
+    a.tick_params(length=0)
+    panel(a,'Tier %d'%int(k+1))
+f.colorbar(im,ax=ax.tolist(),location='bottom',fraction=.035,pad=.04,label='Δr (AD − control)')
+savefig(f,'FigureS5_heatmap')
+age=read(out/'GSE48350_corrected_Z.csv.gz').age_sample
+f,(a,b)=start(1,2,3.2)
+xs=np.linspace(0,7,300)
+a.hist(abs(age),bins=90,density=True,color='#A5CDC7',label='Older vs younger')
+a.plot(xs,2*stats.norm.pdf(xs),color=navy,label='Half-normal reference')
+a.legend(fontsize=7)
+a.set(xlim=(0,7),xlabel='Absolute Z',ylabel='Density')
+panel(a,'a    Age contrast   mean |Z| = %.2f'%abs(age).mean())
+b1=b.bar(['Normal ref.','Age contrast','AD discovery'],[100*2*stats.norm.sf(2),100*(abs(age)>2).mean(),100*(abs(e.Z)>2).mean()],color=[grey,teal,blue],width=.67)
+b.bar_label(b1,fmt='%.2f%%',padding=3)
+b.set(ylabel='Edges with |Z| > 2 (%)',ylim=(0,42))
+panel(b,'b    Tail proportions')
+savefig(f,'FigureS6_ageing')
+f,(a,b)=start(1,2,3.6)
+sc=get('cell_markers')
+yp=np.arange(5)
+a.barh(yp,sc.d,color=[blue if v<0 else red for v in sc.d])
+a.set_yticks(yp,[s.capitalize() for s in sc.cell_type])
+a.axvline(0,c=navy,lw=.6)
+a.invert_yaxis()
+a.set_xlabel('Standardised difference (AD − control)')
+panel(a,'a    Marker scores')
+h=get('cell_edges')
+b.scatter(h.Z,h.global_Z,s=5,c=np.where(h.global_hit,teal,'#B4C4D2'),alpha=.8,rasterized=True)
+b.plot([-15,15],[-15,15],ls='--',color=navy,lw=.7)
+for u0 in [-1,1]:b.axhline(u0*stats.norm.isf(.025/len(E)),c=red,lw=.7,ls=':')
+b.set(xlabel='Unadjusted Z',ylabel='Globally adjusted Z')
+panel(b,'b    571 of 1,231 pass after adjustment')
+savefig(f,'FigureS7_celltype')
+book.close()
+canvas=Image.new('RGB',(1380,4*415),'#e0e9ea')
+for k,path in enumerate(sorted(figs.glob('*.png'))):
+    with Image.open(path) as im:
+        im.thumbnail((450,406))
+        canvas.paste(im,(460*(k%3)+(460-im.width)//2,415*(k//3)+3))
+canvas.crop((0,0,1380,1490)).save(here/'overview.png')

@@ -1,6 +1,0 @@
-=== 14 PPI threshold (STRING combined score) sensitivity ===
-edge universe total: 175263
-weight>=0.4 : 175263
-weight>=0.7 : 175263  (CURRENT threshold)
-weight>=0.9 : 76294
-Interpretability sensitivity (functional-enrichment consistency across thresholds) requires re-annotating each universe and is feasible but heavy; edge-count contraction above shows 0.7 already a parsimonious cut.

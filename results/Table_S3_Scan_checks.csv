@@ -1,0 +1,17 @@
+metric,value
+STRING associations on the scaffold,"175,263"
+Calculable prefrontal edges,"171,744"
+"Correlation of base and stored DGCA-type Z, complete pairs",1.000
+Correlation with historical zero-coded missing edges,0.983
+Stored DGCA-type Bonferroni hits,"5,653"
+Base-scan Bonferroni hits,"5,336"
+Jaccard overlap of the two Bonferroni sets,0.944
+Additional stored DGCA-type hits involving incomplete pairs,317
+Primary candidates,"1,231"
+Primary candidates in the stored DGCA-type Bonferroni set,751
+Primary candidates outside that Bonferroni set,480
+Stored DGCA-type hits outside primary candidates,"4,902"
+Discovery nominal hits / permutation mean / maximum,"63,065 / 16,591 / 42,923"
+Discovery Bonferroni hits / permutation mean / maximum,"5,336 / 299 / 1,899"
+Discovery λ / permutation mean / maximum,4.63 / 1.32 / 2.89
+Archived permutations and empirical P for each summary,"1,000; 1/1,001"

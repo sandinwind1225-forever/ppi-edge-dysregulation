@@ -1,49 +1,33 @@
-# PPI 锚定边上的分子共表达状态扰动 — 项目目录结构
+# JAD analysis A
 
-## Step 目录 (按论文 Methods 章节组织)
+This directory accompanies *A PPI-Anchored Framework for Prioritising Differential Co-expression in Alzheimer’s Disease*. It records the analysis used for the revised manuscript, including the corrected GSE48350 diagnosis assignment.
 
-| Step | Methods | 内容 |
-|------|---------|------|
-| 01_数据读取与表达矩阵构建 | 2.1 | 数据读取(GN367/GN368)、样本标签、探针到基因映射、Z-scoring |
-| 02_PPI边宇宙构建 | 2.2 | STRING v11.5 high-confidence PPI edges (score>=0.70, 175,263 edges) |
-| 03_边级差异共表达FisherZ扫描 | 2.3 | Pearson r + Fisher-z two-sample z-test (AD vs control) |
-| 04_APOE表达代理控制 | 2.4 | APOE expression proxy、partial correlation (Gate3)、median-stratified (Gate2) |
-| 05_多重检验与候选裁决 | 2.5 | Bonferroni screen、three-gate adjudication、Fisher-combined Top-100 |
-| 06_鲁棒性检查 | 2.6 | Spearman rank re-scan、non-parametric bootstrap (B=2000) |
-| 07_独立复制与证据分级 | 2.7 | GSE5281/HBTRC CB/HBTRC VC validation、Holm、Tier1-4 |
-| 08_枢纽基因与模块分析 | 2.8 | Degree-corrected hubs (Binomial)、Louvain clustering、functional modules |
-| 09_细胞类型组成敏感性 | section 3.8 | Five marker-panel scores、global residualisation、survival |
-| 10_交叉验证 | section 4.7 | Jansen GWAS/DEG/KEGG hsa05010、degree-matched permutation |
-| 11_阳性和阴性对照 | section 3.1/4.7 | Within-control null、GSE48350 ageing positive control、cross-platform |
-| 12_统计功效分析 | 2.9 | Fisher-z power curve、Bonferroni vs nominal alpha、sample-size sensitivity |
+## Results
 
-## 其他目录 (本仓库不含)
+| File | Contents |
+| --- | --- |
+| `results/Table_S1_Top_100.csv` | The 100 ranked edges, regional correlations, and tier assignments |
+| `results/Table_S2_Primary_candidates.csv` | All 1,231 primary candidate edges in rank order |
+| `results/Table_S3_Scan_checks.csv` | Published summaries of the base scan, label permutations, and DGCA-type comparison |
+| `results/Table_1_Tier_1.csv` | All 24 Tier 1 edges, regional statistics, and bootstrap intervals |
+| `results/analysis_checks/` | Aggregate results for gate omission, regional backgrounds, network and marker-score analyses, and external cohorts and gene sets |
+| `SHA256SUMS.txt` | File checksums for this release |
 
-| 目录 | 说明 |
-|------|------|
-| data/ | 原始数据 (HBTRC PFC/CB/VC, GSE5281, GSE48350, STRING, 参考AD队列) — 不纳入仓库 |
-| 论文写作/ | 论文草稿、审稿回复、gen_figures_en.py、figures_en/ |
-| 数据追溯/ | 数据一致性核查脚本与报告 |
-| paper_data_source/ | 论文图表数据追溯 (figure/table/paper.xlsx) |
-| archive/ | 未纳入主分析的遗留脚本 (step13-17, SNP data) |
+### Verify the supplied results
 
-## Data availability
+Run `python verify_release.py` from this directory with Python 3.11 or later. The check uses only the Python standard library. It verifies the package files, 1,231 candidates, the four tiers (24/36/32/8), agreement between the Top 100 and Table 1, and the nine Tier 1 edges with marginal bootstrap intervals excluding zero in all three regions.
 
-Raw input data are NOT included in this repository (size and data-sharing policy). Obtain them as follows:
+### Analysis and data access
 
-| Data | Source | Role |
-|------|--------|------|
-| HBTRC Agilent microarray (PFC / Cerebellum / Visual Cortex; AD & Normal) | HBTRC cohort (see manuscript Methods 2.1) | main discovery cohort |
-| GSE5281 | NCBI GEO | Human Brain Normal (Liang 2009, RMA); replication |
-| GSE48350 | NCBI GEO | cross-platform replication / ageing positive control |
-| STRING v11.5 PPI | STRING database | high-confidence edges, combined_score >= 0.70 (175,263 edges) |
+Gate 2 in the primary analysis requires agreement in direction between the lower and higher APOE-expression strata. The comparison between the lower stratum and the full cohort is a sensitivity analysis. With the other filters held fixed, omitting Gate 2 and using the alternate direction rule both yield the same 2,609 edges in this dataset. The 24 Tier 1 edges meet concordance and nominal significance criteria in two additional HBTRC regions with donor overlap. External cohort comparisons are exploratory.
 
-After downloading, place them under a local data/ directory following the layout expected by 01_数据读取与表达矩阵构建.
+`01_inputs/input_manifest.json` and `04_network_and_external_validation/extra_inputs.json` list the paths and checksums for analysis inputs. Full recomputation starts from versioned gene-level inputs and archived analysis intermediates. Obtain controlled HBTRC inputs through the data resource and applicable access agreements. Retrieve the [GSE118553 expression matrix](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE118nnn/GSE118553/matrix/GSE118553_series_matrix.txt.gz) separately and save it as `GSE118553_full.gz` in the public matrix directory supplied to the runner. The bundled `GPL10558_symbols.tsv` contains the platform mapping used by the analysis. The manifests use English paths under the analysis input root. The runner also accepts the original input directory layout by locating each file by name and verifying its SHA-256 checksum. The manifests include the archived project tables used for comparison.
 
-## Usage
+From this directory, install the versions used for the recomputation and run the pipeline against the authorised inputs.
 
-    pip install -r requirements.txt
-    # execute the pipeline in order, step 01 -> 12
-    python "01_数据读取与表达矩阵构建/<script>.py"
+```sh
+python -m pip install -r requirements.txt
+python reproduce.py --data-root PATH_TO_VERSIONED_INPUTS --public-dir PATH_TO_GEO_MATRIX
+```
 
-Each step folder contains a .md describing inputs, outputs and key parameters. Steps run sequentially; intermediate artefacts from one step feed the next.
+The runner writes phase-specific output directories and generated figures. Start each complete rerun from a fresh copy of this directory. Figure S1 and Figure S2 use the previously generated control and power analyses. The archived 1,000 label permutations apply to the base discovery scan.
